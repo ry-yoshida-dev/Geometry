@@ -11,8 +11,9 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast
 
 import numpy as np
+from array_type import NumericArray
 
-from ...array_types import NumericArray, NumericScalar
+from ...array_types import NumericScalar
 from ..point import Point2D
 from .base import Vector2D as Vector2DBase
 

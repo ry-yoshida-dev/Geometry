@@ -4,8 +4,8 @@ from dataclasses import dataclass
 from typing import cast
 
 import numpy as np
+from array_type import NumericArray
 
-from ...array_types import NumericArray
 from ..point import Points3D
 from ..vector import Vectors3D
 from .base import Line3D as Line3DBase

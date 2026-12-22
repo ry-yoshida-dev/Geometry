@@ -2,9 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from array_type import FloatArray
 from cartesian_axis import CartesianCoordinateSystem
-
-from ...array_types import FloatArray
 
 
 @dataclass

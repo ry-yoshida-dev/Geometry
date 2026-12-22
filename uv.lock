@@ -7,8 +7,16 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-10-31T14:03:39.947595Z"
+exclude-newer = "2026-12-15T02:35:55.373234Z"
 exclude-newer-span = "P7D"
+
+[[package]]
+name = "array-type"
+version = "0.1.0"
+source = { git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=9000dfb88da405c2bff976895afdfff6a76096b4#9000dfb88da405c2bff976895afdfff6a76096b4" }
+dependencies = [
+    { name = "numpy" },
+]
 
 [[package]]
 name = "ast-serialize"
@@ -108,6 +116,7 @@ name = "geometry"
 version = "0.0.1"
 source = { editable = "." }
 dependencies = [
+    { name = "array-type" },
     { name = "cartesian-axis-3d" },
     { name = "handedness-rotation" },
     { name = "numpy" },
@@ -129,6 +138,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "array-type", git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=9000dfb88da405c2bff976895afdfff6a76096b4" },
     { name = "basedpyright", marker = "extra == 'dev'", specifier = ">=1.40.2" },
     { name = "cartesian-axis-3d", git = "https://github.com/ry-yoshida-dev/CartesianAxis3D.git" },
     { name = "handedness-rotation", git = "https://github.com/ry-yoshida-dev/HandednessRotation.git" },

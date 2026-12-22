@@ -8,8 +8,8 @@ coordinates. Width and height must be strictly positive for every box.
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import NumericArray
 
-from ....array_types import NumericArray
 from ..boxes import Boxes2D
 from ..format import Box2DFormat
 

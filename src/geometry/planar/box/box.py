@@ -12,9 +12,10 @@ from abc import abstractmethod
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import NumericArray
 from shapely.geometry import Polygon
 
-from ...array_types import NumericArray, NumericScalar
+from ...array_types import NumericScalar
 from .base import Box2D as Box2DBase
 from .format import Box2DFormat
 from .utils import Box2dConverter

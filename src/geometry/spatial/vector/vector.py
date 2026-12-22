@@ -4,8 +4,9 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast
 
 import numpy as np
+from array_type import NumericArray
 
-from ...array_types import NumericArray, NumericScalar
+from ...array_types import NumericScalar
 
 if TYPE_CHECKING:
     from .normalized_orthogonal_vectors import OrthonormalBasis

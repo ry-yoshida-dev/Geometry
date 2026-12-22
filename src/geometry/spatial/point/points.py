@@ -4,9 +4,9 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import cast
 
+from array_type import NumericArray
 from scipy.spatial.distance import cdist
 
-from ...array_types import NumericArray
 from .base import Point3D as Point3DBase
 from .point import Point3D
 

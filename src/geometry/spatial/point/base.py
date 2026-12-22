@@ -11,8 +11,9 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import NumericArray
 
-from ...array_types import NumericArray, NumericScalar
+from ...array_types import NumericScalar
 
 
 @dataclass

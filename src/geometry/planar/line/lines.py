@@ -10,9 +10,9 @@ from dataclasses import dataclass
 from typing import cast
 
 import numpy as np
+from array_type import NumericArray
 from shapely.geometry import LineString
 
-from ...array_types import NumericArray
 from ..point import Points2D
 from .base import Line2D as Line2DBase
 from .line import Line2D

@@ -11,8 +11,9 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import FloatArray, NumericArray
 
-from ...array_types import FloatArray, NumericArray, NumericScalar
+from ...array_types import NumericScalar
 from .format import Box2DFormat
 from .utils import Box2dConverter
 

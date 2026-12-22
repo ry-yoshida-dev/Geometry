@@ -3,8 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import NumericArray
 
-from ...array_types import NumericArray
 from ..point import Point3D
 from ..vector import Vector3D
 from .base import Line3D as Line3DBase

@@ -3,9 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import BoolArray, FloatArray
 from cartesian_axis import CartesianCoordinateSystem
 
-from ...array_types import BoolArray, FloatArray
 from .normal_value import NormalValue
 
 

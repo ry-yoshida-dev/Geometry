@@ -12,9 +12,10 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import NumericArray
 from shapely.geometry.base import BaseGeometry
 
-from ...array_types import NumericArray, NumericScalar
+from ...array_types import NumericScalar
 
 
 @dataclass

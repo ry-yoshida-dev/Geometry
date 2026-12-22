@@ -5,9 +5,9 @@ from dataclasses import dataclass
 from typing import cast
 
 import numpy as np
+from array_type import NumericArray
 from units import Angle, AngleUnit
 
-from ...array_types import NumericArray
 from .vector import Vector3D
 
 

@@ -1,7 +1,7 @@
 import numpy as np
+from array_type import FloatArray, NumericArray
 from numpy.typing import NDArray
 
-from ....array_types import FloatArray, NumericArray
 from ..format import Box2DFormat
 
 

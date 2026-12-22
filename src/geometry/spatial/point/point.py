@@ -3,7 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast
 
-from ...array_types import NumericArray, NumericScalar
+from array_type import NumericArray
+
+from ...array_types import NumericScalar
 from .base import Point3D as Point3DBase
 
 if TYPE_CHECKING:

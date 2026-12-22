@@ -11,8 +11,8 @@ from dataclasses import dataclass
 from typing import cast
 
 import numpy as np
+from array_type import FloatArray, NumericArray
 
-from ...array_types import FloatArray, NumericArray
 from .base import Vector2D as Vector2DBase
 from .vector import Vector2D
 

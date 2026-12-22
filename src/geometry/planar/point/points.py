@@ -11,11 +11,12 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import NumericArray
 from scipy.spatial import ConvexHull
 from scipy.spatial.distance import cdist
 from shapely.geometry import Polygon
 
-from ...array_types import NumericArray, NumericScalar
+from ...array_types import NumericScalar
 from .base import Point2D as Point2DBase
 from .point import Point2D
 

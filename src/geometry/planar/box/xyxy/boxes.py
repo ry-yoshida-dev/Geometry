@@ -8,8 +8,8 @@ For every box, x1 must be strictly less than x2 and y1 strictly less than y2.
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import NumericArray
 
-from ....array_types import NumericArray
 from ..boxes import Boxes2D
 from ..format import Box2DFormat
 

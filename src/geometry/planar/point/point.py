@@ -11,9 +11,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast
 
+from array_type import NumericArray
 from shapely.geometry import Point as ShapelyPoint
 
-from ...array_types import NumericArray, NumericScalar
+from ...array_types import NumericScalar
 from .base import Point2D as Point2DBase
 
 if TYPE_CHECKING:

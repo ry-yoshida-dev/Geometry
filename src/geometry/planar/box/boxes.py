@@ -11,9 +11,9 @@ from abc import abstractmethod
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import FloatArray, NumericArray
 from shapely.geometry import Polygon
 
-from ...array_types import FloatArray, NumericArray
 from .base import Box2D as Box2DBase
 from .box import Box2D
 from .format import Box2DFormat

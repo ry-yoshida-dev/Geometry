@@ -1,6 +1,6 @@
 import numpy as np
+from array_type import NumericArray
 
-from ....array_types import NumericArray
 from ..format import Box2DFormat
 from .converters import Box2dConverters
 
