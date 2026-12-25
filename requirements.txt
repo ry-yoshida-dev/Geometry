@@ -4,4 +4,4 @@ shapely
 units @ git+https://github.com/ry-yoshida-dev/Units.git
 rotation @ git+https://github.com/ry-yoshida-dev/Rotation.git
 cartesian-axis-3d @ git+https://github.com/ry-yoshida-dev/CartesianAxis3D.git
-handedness-rotation @ git+https://github.com/ry-yoshida-dev/HandednessRotation.git@v0.1.0
+handedness-rotation @ git+https://github.com/ry-yoshida-dev/HandednessRotation.git

@@ -7,13 +7,13 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-17T22:21:06.420461Z"
+exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
 
 [[package]]
 name = "array-type"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=9000dfb88da405c2bff976895afdfff6a76096b4#9000dfb88da405c2bff976895afdfff6a76096b4" }
+source = { git = "https://github.com/ry-yoshida-dev/ArrayType.git#9000dfb88da405c2bff976895afdfff6a76096b4" }
 dependencies = [
     { name = "numpy" },
 ]
@@ -141,7 +141,7 @@ requires-dist = [
     { name = "array-type", git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=9000dfb88da405c2bff976895afdfff6a76096b4" },
     { name = "basedpyright", marker = "extra == 'dev'", specifier = ">=1.40.2" },
     { name = "cartesian-axis-3d", git = "https://github.com/ry-yoshida-dev/CartesianAxis3D.git" },
-    { name = "handedness-rotation", git = "https://github.com/ry-yoshida-dev/HandednessRotation.git?rev=v0.1.0" },
+    { name = "handedness-rotation", git = "https://github.com/ry-yoshida-dev/HandednessRotation.git" },
     { name = "mypy", marker = "extra == 'dev'" },
     { name = "numpy" },
     { name = "pytest", marker = "extra == 'dev'" },
@@ -158,7 +158,7 @@ provides-extras = ["dev"]
 [[package]]
 name = "handedness-rotation"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/HandednessRotation.git?rev=v0.1.0#a1071ffb3921a15c541040f26cdc351bc22a04b0" }
+source = { git = "https://github.com/ry-yoshida-dev/HandednessRotation.git#357661ac46c1b4a72cdd05a10c38f9928f5b1b27" }
 dependencies = [
     { name = "array-type" },
     { name = "cartesian-axis-3d" },
