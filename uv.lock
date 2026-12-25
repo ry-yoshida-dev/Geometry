@@ -13,7 +13,7 @@ exclude-newer-span = "P7D"
 [[package]]
 name = "array-type"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=9000dfb88da405c2bff976895afdfff6a76096b4#9000dfb88da405c2bff976895afdfff6a76096b4" }
+source = { git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=main#9000dfb88da405c2bff976895afdfff6a76096b4" }
 dependencies = [
     { name = "numpy" },
 ]
@@ -97,7 +97,7 @@ wheels = [
 [[package]]
 name = "cartesian-axis-3d"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/CartesianAxis3D.git#5a1268aaf146db5040f3e127c92b4431603f5a11" }
+source = { git = "https://github.com/ry-yoshida-dev/CartesianAxis3D.git?rev=main#5a1268aaf146db5040f3e127c92b4431603f5a11" }
 dependencies = [
     { name = "numpy" },
 ]
@@ -151,14 +151,14 @@ requires-dist = [
     { name = "scipy-stubs", marker = "extra == 'dev'" },
     { name = "shapely" },
     { name = "types-shapely", marker = "extra == 'dev'" },
-    { name = "units", git = "https://github.com/ry-yoshida-dev/Units.git?rev=main" },
+    { name = "units", git = "https://github.com/ry-yoshida-dev/Units.git?rev=auto-refactoring" },
 ]
 provides-extras = ["dev"]
 
 [[package]]
 name = "handedness-rotation"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/HandednessRotation.git?rev=auto-refactoring#377cbaea45bad0945e5eaea19d49a483e782c02e" }
+source = { git = "https://github.com/ry-yoshida-dev/HandednessRotation.git?rev=auto-refactoring#0c9be379ec8cfed4aff032878572228413842284" }
 dependencies = [
     { name = "array-type" },
     { name = "cartesian-axis-3d" },
@@ -515,7 +515,7 @@ wheels = [
 [[package]]
 name = "rotation"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/Rotation.git#00c6116474ad082fcd1e0b69073afcbc045cbb9d" }
+source = { git = "https://github.com/ry-yoshida-dev/Rotation.git?rev=auto-refactoring#14f41e916bdaffd02b4c338080a31e13a725e8e7" }
 dependencies = [
     { name = "array-type" },
     { name = "numpy" },
@@ -718,7 +718,7 @@ wheels = [
 [[package]]
 name = "units"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/Units.git#a0bc7aab29850175234246c9fd988ff4ee57c25f" }
+source = { git = "https://github.com/ry-yoshida-dev/Units.git?rev=auto-refactoring#746b067dd27e5e3291d41fac26ef30f8fa4bc28d" }
 dependencies = [
     { name = "array-type" },
     { name = "numpy" },
