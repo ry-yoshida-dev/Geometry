@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+from array_type import FloatArray
 
 from geometry.planar import Box2D, Box2dConverter, Box2DFormat, Boxes2D
 
@@ -17,7 +18,7 @@ CANONICAL_FORMATS: list[Box2DFormat] = [
 ]
 
 
-def boxes_in(box_format: Box2DFormat) -> Boxes2D:
+def boxes_in(box_format: Box2DFormat) -> Boxes2D[FloatArray]:
     value = Box2dConverter.convert_format(XYXY_BOXES, Box2DFormat.XYXY, box_format)
     return Boxes2D.register(value=value, box2d_format=box_format)
 

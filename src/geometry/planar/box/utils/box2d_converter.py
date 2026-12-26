@@ -4,20 +4,22 @@ import numpy as np
 from array_type import FloatArray, NumericArray
 
 from ..format import Box2DFormat
+from .array_namespace import namespace_of
 from .box_array import BoxArray
+from .box_geometry import BoxGeometry
 
 
 class Box2dConverter:
     """
     Converts boxes between every pair of :class:`Box2DFormat` layouts.
 
-    Aliases (e.g. TLBR, CXCYWH) are standardized first. Each pair of canonical formats has its own formula that
-    reads the source columns directly, without routing through an intermediate layout, so no rounding is added
-    beyond what the target format itself requires.
+    Aliases (e.g. TLBR, CXCYWH) are accepted. The formulas are those of :class:`BoxGeometry`, which reads the source
+    columns directly, without routing through an intermediate layout, so no rounding is added beyond what the target
+    format itself requires.
 
     :meth:`convert` works on any :class:`BoxArray`, such as NumPy arrays and ``torch.Tensor``, and keeps the input's
     library, device and floating dtype. :meth:`convert_format` is the NumPy entry point that also accepts integer
-    arrays.
+    arrays statically and can return integers.
 
     Degenerate boxes follow IEEE 754 arithmetic instead of raising, so converting device tensors never makes the
     host wait to inspect values:
@@ -54,9 +56,9 @@ class Box2dConverter:
         -------
         ArrayT
             ``boxes`` itself, not a copy, when the canonical formats agree; otherwise a new array of the same
-            library, device and shape. Floating dtypes are kept; integer tensors are promoted the way their library
-            multiplies them by a Python float (torch: the default floating dtype). For NumPy integer arrays, use
-            :meth:`convert_format`, which promotes them to float64.
+            library, device and shape. Floating dtypes are kept; integer NumPy arrays are promoted to float64, and
+            integer tensors the way their library multiplies them by a Python float (torch: the default floating
+            dtype).
 
         Raises
         ------
@@ -73,16 +75,11 @@ class Box2dConverter:
             raise ValueError(
                 f"boxes must have shape (..., 4), but got {tuple(boxes.shape)}"
             )
-        source = source_format.standardize_format()
-        target = target_format.standardize_format()
-        if source is target:
+        if source_format.standardize_format() is target_format.standardize_format():
             return boxes
 
-        columns = Box2dConverter._convert_columns(
-            (boxes[..., 0], boxes[..., 1], boxes[..., 2], boxes[..., 3]),
-            source,
-            target,
-        )
+        boxes = Box2dConverter._as_floating(boxes)
+        columns = BoxGeometry.of_array(boxes, source_format).columns_in(target_format)
         # Multiplying by 1.0 allocates the output on the input's device and applies its library's promotion rule.
         result = boxes * 1.0
         for index, column in enumerate(columns):
@@ -130,150 +127,59 @@ class Box2dConverter:
         >>> Box2dConverter.convert_format(boxes, Box2DFormat.XYWH, Box2DFormat.XYXY)
         array([[10., 20., 40., 60.]])
         """
-        array: NumericArray = np.asarray(boxes)
         if input_format.standardize_format() is output_format.standardize_format():
-            result: NumericArray = array
-        else:
-            floating: FloatArray = (
-                cast(FloatArray, array)
-                if Box2dConverter._is_floating(array)
-                else array.astype(np.float64)
-            )
-            result = Box2dConverter.convert(floating, input_format, output_format)
+            same: NumericArray = np.asarray(boxes)
+            return same.astype(np.int32) if as_int else same
+        # Integer arrays do not satisfy BoxArray statically, and convert promotes them to a floating dtype.
+        array = cast(FloatArray, np.asarray(boxes))
+        result: NumericArray = Box2dConverter.convert(
+            array, input_format, output_format
+        )
         return result.astype(np.int32) if as_int else result
 
     @staticmethod
-    def _is_floating(array: NumericArray) -> bool:
+    def centers[ArrayT: BoxArray](boxes: ArrayT, box_format: Box2DFormat) -> ArrayT:
         """
-        Tell whether a NumPy array has a floating dtype.
+        Compute the center coordinates of boxes of any array library, on their device.
 
         Parameters
         ----------
-        array : NumericArray
-            Array of any numeric dtype.
+        boxes : ArrayT
+            Boxes of shape (..., 4).
+        box_format : Box2DFormat
+            Format of ``boxes``. Aliases are accepted.
 
         Returns
         -------
-        bool
-            True when the dtype is floating.
+        ArrayT
+            New array of (center x, center y), shape (..., 2), in the floating dtype of ``boxes`` (float64 for integer NumPy
+            arrays).
         """
-        return bool(np.issubdtype(array.dtype, np.floating))
+        boxes = Box2dConverter._as_floating(boxes)
+        geometry = BoxGeometry.of_array(boxes, box_format)
+        return namespace_of(boxes).stack((geometry.center_x, geometry.center_y), -1)
 
     @staticmethod
-    def _convert_columns[ArrayT: BoxArray](
-        columns: tuple[ArrayT, ArrayT, ArrayT, ArrayT],
-        source: Box2DFormat,
-        target: Box2DFormat,
-    ) -> tuple[ArrayT, ArrayT, ArrayT, ArrayT]:
+    def _as_floating[ArrayT: BoxArray](boxes: ArrayT) -> ArrayT:
         """
-        Compute the four target columns from the four source columns.
+        Promote integer NumPy boxes to float64, so formulas neither overflow nor wrap around.
 
         Parameters
         ----------
-        columns : tuple[ArrayT, ArrayT, ArrayT, ArrayT]
-            Source columns in ``source`` order.
-        source : Box2DFormat
-            Canonical source format, different from target.
-        target : Box2DFormat
-            Canonical target format.
+        boxes : ArrayT
+            Boxes of any dtype and array library.
 
         Returns
         -------
-        tuple[ArrayT, ArrayT, ArrayT, ArrayT]
-            Target columns in ``target`` order.
-
-        Raises
-        ------
-        ValueError
-            If source or target is not canonical.
+        ArrayT
+            ``boxes`` itself unless it is an integer NumPy array.
         """
-        first, second, third, fourth = columns
-        match source, target:
-            case Box2DFormat.XYXY, Box2DFormat.XYWH:
-                return first, second, third - first, fourth - second
-            case Box2DFormat.XYXY, _:
-                return Box2dConverter._from_center_size(
-                    (
-                        (first + third) * 0.5,
-                        (second + fourth) * 0.5,
-                        third - first,
-                        fourth - second,
-                    ),
-                    target,
-                )
-            case Box2DFormat.XYWH, Box2DFormat.XYXY:
-                return first, second, first + third, second + fourth
-            case Box2DFormat.XYWH, _:
-                return Box2dConverter._from_center_size(
-                    (first + third * 0.5, second + fourth * 0.5, third, fourth),
-                    target,
-                )
-            case Box2DFormat.UVWH, _:
-                return Box2dConverter._from_center_size(columns, target)
-            case Box2DFormat.UVAH, Box2DFormat.UVSR:
-                return first, second, third * fourth * fourth, third
-            case Box2DFormat.UVAH, _:
-                return Box2dConverter._from_center_size(
-                    (first, second, third * fourth, fourth), target
-                )
-            case Box2DFormat.UVSR, Box2DFormat.UVAH:
-                return first, second, fourth, (third / fourth) ** 0.5
-            case Box2DFormat.UVSR, _:
-                return Box2dConverter._from_center_size(
-                    (first, second, (third * fourth) ** 0.5, (third / fourth) ** 0.5),
-                    target,
-                )
-            case _:
-                raise ValueError(
-                    f"source and target must be canonical formats, but got {source} and {target}"
-                )
-
-    @staticmethod
-    def _from_center_size[ArrayT: BoxArray](
-        center_size: tuple[ArrayT, ArrayT, ArrayT, ArrayT],
-        target: Box2DFormat,
-    ) -> tuple[ArrayT, ArrayT, ArrayT, ArrayT]:
-        """
-        Compute the four target columns from center x, center y, width and height.
-
-        Parameters
-        ----------
-        center_size : tuple[ArrayT, ArrayT, ArrayT, ArrayT]
-            Center x, center y, width and height.
-        target : Box2DFormat
-            Canonical target format.
-
-        Returns
-        -------
-        tuple[ArrayT, ArrayT, ArrayT, ArrayT]
-            Target columns in ``target`` order.
-
-        Raises
-        ------
-        ValueError
-            If target is not canonical.
-        """
-        center_x, center_y, width, height = center_size
-        match target:
-            case Box2DFormat.XYXY:
-                half_width = width * 0.5
-                half_height = height * 0.5
-                return (
-                    center_x - half_width,
-                    center_y - half_height,
-                    center_x + half_width,
-                    center_y + half_height,
-                )
-            case Box2DFormat.XYWH:
-                return center_x - width * 0.5, center_y - height * 0.5, width, height
-            case Box2DFormat.UVWH:
-                return center_size
-            case Box2DFormat.UVAH:
-                return center_x, center_y, width / height, height
-            case Box2DFormat.UVSR:
-                return center_x, center_y, width * height, width / height
-            case _:
-                raise ValueError(f"target must be a canonical format, but got {target}")
+        array: object = boxes
+        if isinstance(array, np.ndarray):
+            numbers = cast(NumericArray, array)
+            if not np.issubdtype(numbers.dtype, np.floating):
+                return cast(ArrayT, numbers.astype(np.float64))
+        return boxes
 
     @staticmethod
     def add_dimension(box: NumericArray) -> NumericArray:
