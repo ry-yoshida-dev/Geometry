@@ -1,7 +1,7 @@
 """
 Batch of 2D bounding boxes (N rows, 4 columns) extending base.Box2D.
 
-Concrete batched formats live in the xyxy and xywh subpackages. This module validates
+Concrete batched formats live in one subpackage per canonical format. This module validates
 shape (N, 4) and provides per-box conversion, cropping, and Shapely access.
 """
 
@@ -17,7 +17,7 @@ from shapely.geometry import Polygon
 from .base import Box2D as Box2DBase
 from .box import Box2D
 from .format import Box2DFormat
-from .utils import Box2dConverter
+from .utils import BboxCalculator, Box2dConverter
 
 
 @dataclass
@@ -25,8 +25,8 @@ class Boxes2D(Box2DBase[NumericArray, list[tuple[slice, slice]]]):
     """
     Abstract stack of N bounding boxes with value of shape (N, 4).
 
-    Each row uses the same coordinate convention as the concrete subclass
-    (e.g. XYXY or XYWH). Coordinates are absolute pixel values.
+    Each row uses the coordinate convention of the concrete subclass, one per
+    canonical :class:`Box2DFormat`. Coordinates are absolute pixel values.
 
     Attributes
     ----------
@@ -183,7 +183,8 @@ class Boxes2D(Box2DBase[NumericArray, list[tuple[slice, slice]]]):
         Returns
         -------
         NumericArray
-            Shape (N, 4) - same boxes in target_format.
+            Shape (N, 4) - same boxes in target_format; value itself when
+            target_format has the same canonical format.
         """
         return Box2dConverter.convert_format(
             self.value,
@@ -293,6 +294,27 @@ class Boxes2D(Box2DBase[NumericArray, list[tuple[slice, slice]]]):
         box_str = np.array2string(self.value, precision=2, separator=", ")
         return f"{cls_name}(value={box_str}, box_format='{self.box_format}')"
 
+    def iou(self, other: Boxes2D) -> FloatArray:
+        """
+        Pairwise intersection over union with another batch of any format.
+
+        Both batches are converted to corners internally; a batch already in XYXY
+        is used without a copy.
+
+        Parameters
+        ----------
+        other : Boxes2D
+            Batch of M boxes to compare with.
+
+        Returns
+        -------
+        FloatArray
+            Shape (N, M) - IoU in [0, 1] of every pair.
+        """
+        return BboxCalculator.compute_iou(
+            self.to_format(Box2DFormat.XYXY), other.to_format(Box2DFormat.XYXY)
+        )
+
     @classmethod
     def register(cls, value: NumericArray, box2d_format: Box2DFormat) -> Boxes2D:
         """
@@ -303,7 +325,8 @@ class Boxes2D(Box2DBase[NumericArray, list[tuple[slice, slice]]]):
         value : NumericArray
             Shape (N, 4) - layout depends on box2d_format.
         box2d_format : Box2DFormat
-            Row coordinate convention (XYXY, XYWH, or aliases).
+            Row coordinate convention; every format and alias is accepted and the
+            boxes keep it, tagged with the canonical member.
 
         Returns
         -------
@@ -319,5 +342,15 @@ class Boxes2D(Box2DBase[NumericArray, list[tuple[slice, slice]]]):
                 from .xywh import Boxes2D_XYWH
 
                 return Boxes2D_XYWH(value=value)
-            case _:
-                raise ValueError(f"Unsupported box format: {box2d_format}")
+            case Box2DFormat.UVWH | Box2DFormat.CXCYWH:
+                from .uvwh import Boxes2D_UVWH
+
+                return Boxes2D_UVWH(value=value)
+            case Box2DFormat.UVAH | Box2DFormat.CXCYAH:
+                from .uvah import Boxes2D_UVAH
+
+                return Boxes2D_UVAH(value=value)
+            case Box2DFormat.UVSR | Box2DFormat.CXCYSR:
+                from .uvsr import Boxes2D_UVSR
+
+                return Boxes2D_UVSR(value=value)

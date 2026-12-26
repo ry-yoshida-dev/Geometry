@@ -26,7 +26,7 @@ class Box2D[
     """
     Abstract 2D bounding box stored as a NumPy array.
 
-    Subclasses fix the row layout (e.g. XYXY or XYWH). All coordinates are
+    Subclasses fix the row layout, one per canonical :class:`Box2DFormat`. All coordinates are
     absolute pixel coordinates.
 
     Attributes
@@ -239,7 +239,7 @@ class Box2D[
         value : NumericArray
             Coordinate array; shape (4,) or (N, 4) depending on subclass.
         box2d_format : Box2DFormat
-            Layout of value (XYXY, XYWH, or aliases).
+            Layout of value; every format and alias is accepted.
 
         Returns
         -------

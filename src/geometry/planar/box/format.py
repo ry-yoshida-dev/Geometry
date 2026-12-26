@@ -7,6 +7,18 @@ class Box2DFormat(Enum):
     """
     Enum class for the format of the bounding box.
 
+    Every member can be held by ``Box2D`` and ``Boxes2D`` and converted to every
+    other member with ``Box2dConverter``. Aliases resolve to the canonical
+    member (see :meth:`standardize_format`), which is what ``box_format``
+    reports. Coordinates are absolute pixels in image space (x right, y down).
+
+    The aspect-ratio formats UVAH and UVSR cannot describe every rectangle: a
+    zero height has no finite aspect ratio, and UVSR does not record the height
+    of a zero-width box. ``Box2D`` and ``Boxes2D`` therefore require positive
+    aspect ratio, height and area, as XYXY and XYWH require positive width and
+    height; ``Box2dConverter`` documents the IEEE ``inf``/``nan`` results it
+    returns for such boxes instead of raising.
+
     Attributes
     ----------
     XYXY: top-left and bottom-right corners
