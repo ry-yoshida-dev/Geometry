@@ -7,13 +7,13 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-19T09:52:21.144679Z"
+exclude-newer = "2026-12-19T10:14:40.687402Z"
 exclude-newer-span = "P7D"
 
 [[package]]
 name = "array-type"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/ArrayType.git#9000dfb88da405c2bff976895afdfff6a76096b4" }
+source = { git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=9000dfb88da405c2bff976895afdfff6a76096b4#9000dfb88da405c2bff976895afdfff6a76096b4" }
 dependencies = [
     { name = "numpy" },
 ]
@@ -113,7 +113,7 @@ wheels = [
 
 [[package]]
 name = "geometry"
-version = "0.2.0"
+version = "0.2.1"
 source = { editable = "." }
 dependencies = [
     { name = "array-type" },

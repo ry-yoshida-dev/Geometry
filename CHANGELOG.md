@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+### Fixed
+
+- Importing `geometry` failed on Python 3.12, because `Box2dConverter` used `typing.TypeIs`, added in Python 3.13.
+
 ## 0.2.0
 
 ### Added

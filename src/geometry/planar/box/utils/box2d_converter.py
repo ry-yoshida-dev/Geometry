@@ -1,4 +1,4 @@
-from typing import TypeIs
+from typing import cast
 
 import numpy as np
 from array_type import FloatArray, NumericArray
@@ -135,7 +135,7 @@ class Box2dConverter:
             result: NumericArray = array
         else:
             floating: FloatArray = (
-                array
+                cast(FloatArray, array)
                 if Box2dConverter._is_floating(array)
                 else array.astype(np.float64)
             )
@@ -143,7 +143,7 @@ class Box2dConverter:
         return result.astype(np.int32) if as_int else result
 
     @staticmethod
-    def _is_floating(array: NumericArray) -> TypeIs[FloatArray]:
+    def _is_floating(array: NumericArray) -> bool:
         """
         Tell whether a NumPy array has a floating dtype.
 
@@ -154,7 +154,7 @@ class Box2dConverter:
 
         Returns
         -------
-        TypeIs[FloatArray]
+        bool
             True when the dtype is floating.
         """
         return bool(np.issubdtype(array.dtype, np.floating))
