@@ -7,15 +7,26 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-19T10:14:40.687402Z"
+exclude-newer = "2026-12-19T12:36:37.643908Z"
 exclude-newer-span = "P7D"
+
+[options.exclude-newer-package]
+handedness-rotation = false
+rotation = false
+array-type = false
+cartesian-axis-3d = false
+units = false
 
 [[package]]
 name = "array-type"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=9000dfb88da405c2bff976895afdfff6a76096b4#9000dfb88da405c2bff976895afdfff6a76096b4" }
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "numpy" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/ArrayType/releases/download/v0.1.0/array_type-0.1.0.tar.gz", hash = "sha256:9bc450039ef8919037d5f1b4e0645434271653b32ed7a3f474f7de0b56561a71" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/ArrayType/releases/download/v0.1.0/array_type-0.1.0-py3-none-any.whl", hash = "sha256:c26839c63ac8108cb09531525bc6a685ef40fd974cc09f660a2e93e221598416" },
 ]
 
 [[package]]
@@ -97,9 +108,13 @@ wheels = [
 [[package]]
 name = "cartesian-axis-3d"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/CartesianAxis3D.git#aa51be158eb8a6b1bdcc7f8753403a1739d297ec" }
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "numpy" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/CartesianAxis3D/releases/download/v0.0.1/cartesian_axis_3d-0.0.1.tar.gz", hash = "sha256:57896dafe5ef17a6c45a4409b366732f08da09cf8c97fb29949b760332500b3a" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/CartesianAxis3D/releases/download/v0.0.1/cartesian_axis_3d-0.0.1-py3-none-any.whl", hash = "sha256:14ca0fe010f2eebb2cd5e59412d01d164ff8f846e8fd1b8c619280e673d850d4" },
 ]
 
 [[package]]
@@ -113,7 +128,7 @@ wheels = [
 
 [[package]]
 name = "geometry"
-version = "0.2.1"
+version = "0.2.2"
 source = { editable = "." }
 dependencies = [
     { name = "array-type" },
@@ -138,27 +153,27 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "array-type", git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=9000dfb88da405c2bff976895afdfff6a76096b4" },
+    { name = "array-type", specifier = ">=0.1.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "basedpyright", marker = "extra == 'dev'", specifier = ">=1.40.2" },
-    { name = "cartesian-axis-3d", git = "https://github.com/ry-yoshida-dev/CartesianAxis3D.git" },
-    { name = "handedness-rotation", git = "https://github.com/ry-yoshida-dev/HandednessRotation.git" },
+    { name = "cartesian-axis-3d", specifier = ">=0.0.1", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
+    { name = "handedness-rotation", specifier = ">=0.1.1", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "mypy", marker = "extra == 'dev'" },
     { name = "numpy" },
     { name = "pytest", marker = "extra == 'dev'" },
-    { name = "rotation", git = "https://github.com/ry-yoshida-dev/Rotation.git" },
+    { name = "rotation", specifier = ">=0.1.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.17.3" },
     { name = "scipy" },
     { name = "scipy-stubs", marker = "extra == 'dev'" },
     { name = "shapely" },
     { name = "types-shapely", marker = "extra == 'dev'" },
-    { name = "units", git = "https://github.com/ry-yoshida-dev/Units.git" },
+    { name = "units", specifier = ">=0.1.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
 ]
 provides-extras = ["dev"]
 
 [[package]]
 name = "handedness-rotation"
-version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/HandednessRotation.git#357661ac46c1b4a72cdd05a10c38f9928f5b1b27" }
+version = "0.1.1"
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "array-type" },
     { name = "cartesian-axis-3d" },
@@ -166,6 +181,10 @@ dependencies = [
     { name = "rotation" },
     { name = "scipy" },
     { name = "units" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/HandednessRotation/releases/download/v0.1.1/handedness_rotation-0.1.1.tar.gz", hash = "sha256:f14e893ef20646508fe77398d838dd2349e80d0ef77105847707ceaa590c2c9d" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/HandednessRotation/releases/download/v0.1.1/handedness_rotation-0.1.1-py3-none-any.whl", hash = "sha256:0a57cd3b590eeb498eebbe6c81f0cc5cd1ae8a5ef7640e9eac7cb13ea4f73cd8" },
 ]
 
 [[package]]
@@ -515,10 +534,14 @@ wheels = [
 [[package]]
 name = "rotation"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/Rotation.git#00c6116474ad082fcd1e0b69073afcbc045cbb9d" }
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "array-type" },
     { name = "numpy" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/Rotation/releases/download/v0.1.0/rotation-0.1.0.tar.gz", hash = "sha256:eb84454fc26fce536bfe32961a26f4dc89d7a74d81c3fee93561ec0134e4aa81" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/Rotation/releases/download/v0.1.0/rotation-0.1.0-py3-none-any.whl", hash = "sha256:b74eb285642e7314123daee4c9039ddf346010c53930c073b2b466905fb6dbe7" },
 ]
 
 [[package]]
@@ -718,7 +741,12 @@ wheels = [
 [[package]]
 name = "units"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/Units.git#33eae76f9f8acdfab7472493cf33a12509c5fbfc" }
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
+    { name = "array-type" },
     { name = "numpy" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/Units/releases/download/v0.1.0/units-0.1.0.tar.gz", hash = "sha256:e9584183bb95a9eb14169932bd07053181f490244498d43882984aa854c9638b" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/Units/releases/download/v0.1.0/units-0.1.0-py3-none-any.whl", hash = "sha256:96a0f2daf18f010ec52383dd61f0ec7ca19def21545b20ecd994a409318d4487" },
 ]
