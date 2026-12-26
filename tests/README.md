@@ -9,7 +9,10 @@ Unit tests for the `geometry` package, one file per primitive or behavior.
 | Component | Description |
 | --- | --- |
 | [test_box2d_conversion.py](test_box2d_conversion.py) | Tests for 2D box format conversion. |
+| [test_box2d_converter_arrays.py](test_box2d_converter_arrays.py) | Tests for exact conversion formulas, dtypes, batch shapes, and degenerate boxes on NumPy arrays. |
+| [test_box2d_converter_torch.py](test_box2d_converter_torch.py) | Tests for conversion on torch tensors; skipped without torch. |
 | [test_box2d_crop_slice.py](test_box2d_crop_slice.py) | Tests for cropping and slicing with 2D boxes. |
+| [test_box2d_formats_held.py](test_box2d_formats_held.py) | Tests for holding boxes in every format. |
 | [test_box2d_scalars_and_formats.py](test_box2d_scalars_and_formats.py) | Tests for 2D box scalar accessors and formats. |
 | [test_boxes2d_indexing.py](test_boxes2d_indexing.py) | Tests for indexing batched 2D boxes. |
 | [test_lines2d.py](test_lines2d.py) | Tests for 2D line segments. |

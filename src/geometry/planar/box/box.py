@@ -1,7 +1,7 @@
 """
 Single 2D bounding box API extending the abstract base in base.
 
-Concrete formats are implemented in the xyxy and xywh subpackages. This module
+Concrete formats are implemented in one subpackage per canonical format. This module
 validates value with shape (4,) and provides conversion, cropping,
 and geometry helpers.
 """
@@ -18,7 +18,7 @@ from shapely.geometry import Polygon
 from ...array_types import NumericScalar
 from .base import Box2D as Box2DBase
 from .format import Box2DFormat
-from .utils import Box2dConverter
+from .utils import BboxCalculator, Box2dConverter
 
 
 @dataclass
@@ -26,7 +26,7 @@ class Box2D(Box2DBase[NumericScalar, tuple[slice, slice]]):
     """
     Abstract single bounding box with value of shape (4,).
 
-    Subclasses define the coordinate layout (e.g. XYXY or XYWH). Coordinates
+    Subclasses define the coordinate layout, one per canonical :class:`Box2DFormat`. Coordinates
     are absolute pixel values in image space (x right, y down).
 
     Attributes
@@ -212,15 +212,14 @@ class Box2D(Box2DBase[NumericScalar, tuple[slice, slice]]):
         Returns
         -------
         NumericArray
-            Shape (4,) - same box in target_format.
+            Shape (4,) - same box in target_format; value itself when target_format
+            has the same canonical format.
         """
         return Box2dConverter.convert_format(
-            self.value.reshape(1, 4),
+            self.value,
             input_format=self.box_format,
             output_format=target_format,
             as_int=False,
-        ).reshape(
-            4,
         )
 
     @property
@@ -292,6 +291,31 @@ class Box2D(Box2DBase[NumericScalar, tuple[slice, slice]]):
         box_str = np.array2string(self.value, precision=2, separator=", ")
         return f"{cls_name}(value={box_str}, box_format='{self.box_format}')"
 
+    def iou(self, other: Box2D) -> float:
+        """
+        Intersection over union with another box of any format.
+
+        Both boxes are converted to corners internally; a box already in XYXY is
+        used without a copy.
+
+        Parameters
+        ----------
+        other : Box2D
+            Box to compare with.
+
+        Returns
+        -------
+        float
+            IoU in [0, 1].
+        """
+        return float(
+            BboxCalculator.compute_iou(
+                self.to_format(Box2DFormat.XYXY).reshape(1, 4),
+                other.to_format(Box2DFormat.XYXY).reshape(1, 4),
+                is_all_combinations=False,
+            )[0]
+        )
+
     @classmethod
     def register(cls, value: NumericArray, box2d_format: Box2DFormat) -> Box2D:
         """
@@ -302,7 +326,8 @@ class Box2D(Box2DBase[NumericScalar, tuple[slice, slice]]):
         value : NumericArray
             Shape (4,) - layout depends on box2d_format.
         box2d_format : Box2DFormat
-            Input coordinate convention (XYXY, XYWH, or aliases).
+            Input coordinate convention; every format and alias is accepted and
+            the box keeps it, tagged with the canonical member.
 
         Returns
         -------
@@ -318,5 +343,15 @@ class Box2D(Box2DBase[NumericScalar, tuple[slice, slice]]):
                 from .xywh import Box2D_XYWH
 
                 return Box2D_XYWH(value=value)
-            case _:
-                raise ValueError(f"Unsupported box format: {box2d_format}")
+            case Box2DFormat.UVWH | Box2DFormat.CXCYWH:
+                from .uvwh import Box2D_UVWH
+
+                return Box2D_UVWH(value=value)
+            case Box2DFormat.UVAH | Box2DFormat.CXCYAH:
+                from .uvah import Box2D_UVAH
+
+                return Box2D_UVAH(value=value)
+            case Box2DFormat.UVSR | Box2DFormat.CXCYSR:
+                from .uvsr import Box2D_UVSR
+
+                return Box2D_UVSR(value=value)

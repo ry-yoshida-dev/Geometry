@@ -1,4 +1,11 @@
-from .box import BboxCalculator, Box2D, Box2dConverter, Box2DFormat, Boxes2D
+from .box import (
+    BboxCalculator,
+    Box2D,
+    Box2dConverter,
+    Box2DFormat,
+    BoxArray,
+    Boxes2D,
+)
 from .line import Line2D, Lines2D
 from .measure import Geometry2DMeasure
 from .point import Point2D, Points2D
@@ -10,6 +17,7 @@ __all__ = [
     "Box2D",
     "Box2DFormat",
     "Box2dConverter",
+    "BoxArray",
     "Boxes2D",
     "Geometry2DMeasure",
     "Line2D",
