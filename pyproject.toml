@@ -22,11 +22,11 @@ dependencies = [
     "numpy",
     "scipy",
     "shapely",
-    "units @ git+https://github.com/ry-yoshida-dev/Units.git@auto-refactoring",
-    "rotation @ git+https://github.com/ry-yoshida-dev/Rotation.git@auto-refactoring",
-    "cartesian-axis-3d @ git+https://github.com/ry-yoshida-dev/CartesianAxis3D.git@main",
-    "handedness-rotation @ git+https://github.com/ry-yoshida-dev/HandednessRotation.git@auto-refactoring",
-    "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@main",
+    "units @ git+https://github.com/ry-yoshida-dev/Units.git",
+    "rotation @ git+https://github.com/ry-yoshida-dev/Rotation.git",
+    "cartesian-axis-3d @ git+https://github.com/ry-yoshida-dev/CartesianAxis3D.git",
+    "handedness-rotation @ git+https://github.com/ry-yoshida-dev/HandednessRotation.git",
+    "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@9000dfb88da405c2bff976895afdfff6a76096b4",
 ]
 
 [project.optional-dependencies]

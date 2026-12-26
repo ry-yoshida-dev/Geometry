@@ -1,7 +1,7 @@
 numpy
 scipy
 shapely
-units @ git+https://github.com/ry-yoshida-dev/Units.git@auto-refactoring
-rotation @ git+https://github.com/ry-yoshida-dev/Rotation.git@auto-refactoring
-cartesian-axis-3d @ git+https://github.com/ry-yoshida-dev/CartesianAxis3D.git@main
-handedness-rotation @ git+https://github.com/ry-yoshida-dev/HandednessRotation.git@auto-refactoring
+units @ git+https://github.com/ry-yoshida-dev/Units.git
+rotation @ git+https://github.com/ry-yoshida-dev/Rotation.git
+cartesian-axis-3d @ git+https://github.com/ry-yoshida-dev/CartesianAxis3D.git
+handedness-rotation @ git+https://github.com/ry-yoshida-dev/HandednessRotation.git
