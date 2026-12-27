@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+from cartesian_axis import CoordinateHandedness
 from handedness_rotation import IntrinsicRotationOrder, SingleHandedRotation
 from rotation import RotationMatrix
 from scipy.spatial.transform import Rotation
@@ -34,3 +35,38 @@ class TestGeometryRotationMatrix:
             order.value, [angles[axis] for axis in order.value]
         ).as_matrix()
         np.testing.assert_allclose(matrix.rotation_matrix, expected, atol=1e-12)
+
+    @pytest.mark.parametrize("handedness", list(CoordinateHandedness))
+    def test_each_axis_reads_back_its_angle(
+        self, handedness: CoordinateHandedness
+    ) -> None:
+        rotations = [
+            GeometryRotationMatrix.register_from_x_radian(X_RADIAN, handedness),
+            GeometryRotationMatrix.register_from_y_radian(Y_RADIAN, handedness),
+            GeometryRotationMatrix.register_from_z_radian(Z_RADIAN, handedness),
+        ]
+        assert all(
+            rotation.coordinate_handedness is handedness for rotation in rotations
+        )
+        np.testing.assert_allclose(
+            [rotation.rotation_vector for rotation in rotations],
+            np.diag([X_RADIAN, Y_RADIAN, Z_RADIAN]),
+            atol=1e-12,
+        )
+
+    @pytest.mark.parametrize("order", list(IntrinsicRotationOrder))
+    def test_matrix_does_not_depend_on_handedness(
+        self, order: IntrinsicRotationOrder
+    ) -> None:
+        left, right = (
+            GeometryRotationMatrix.from_xyz_angles(
+                X_RADIAN,
+                Y_RADIAN,
+                Z_RADIAN,
+                order=order,
+                coordinate_system=handedness,
+            )
+            for handedness in (CoordinateHandedness.LEFT, CoordinateHandedness.RIGHT)
+        )
+        assert left.is_left_handed
+        np.testing.assert_array_equal(left.rotation_matrix, right.rotation_matrix)
