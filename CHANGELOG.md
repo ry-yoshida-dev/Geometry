@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-28
+
 ### Changed
 
 - **Breaking:** renamed classes whose names did not say what they do. Behavior is unchanged.
