@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import cast
+from typing import cast, overload
 
 import numpy as np
 from array_type import FloatArray, NumericArray
@@ -85,6 +85,12 @@ class Vectors2D(Vector2DBase[NumericArray]):
 
     def __len__(self) -> int:
         return int(self.value.shape[0])
+
+    @overload
+    def __getitem__(self, index: int) -> Vector2D: ...
+
+    @overload
+    def __getitem__(self, index: slice) -> Vectors2D: ...
 
     def __getitem__(
         self,

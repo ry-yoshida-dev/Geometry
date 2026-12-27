@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import assert_type
+
 import numpy as np
 import pytest
 
@@ -109,12 +111,14 @@ class TestPoints2DCollection:
 
     def test_integer_index_returns_point(self, unit_square: Points2D) -> None:
         item = unit_square[1]
+        assert_type(item, Point2D)
         assert isinstance(item, Point2D)
         assert item.tuple == (1.0, 0.0)
 
     def test_slice_keeps_convex_hull_flag(self) -> None:
         points = Points2D(value=np.zeros((3, 2)), is_convex_hull=True)
         sliced = points[:2]
+        assert_type(sliced, Points2D)
         assert isinstance(sliced, Points2D)
         assert len(sliced) == 2
         assert sliced.is_convex_hull

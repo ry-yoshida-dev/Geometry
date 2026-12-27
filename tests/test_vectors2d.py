@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import assert_type
+
 import numpy as np
 import pytest
 
@@ -95,9 +97,11 @@ class TestVectors2D:
 
     def test_indexing(self, vectors: Vectors2D) -> None:
         item = vectors[0]
+        assert_type(item, Vector2D)
         assert isinstance(item, Vector2D)
         assert item.norm == pytest.approx(5.0)
         sliced = vectors[1:]
+        assert_type(sliced, Vectors2D)
         assert isinstance(sliced, Vectors2D)
         assert len(sliced) == 2
 

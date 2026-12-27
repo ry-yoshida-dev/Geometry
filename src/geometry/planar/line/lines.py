@@ -7,7 +7,7 @@ Validates shape (N, 2, 2) and provides per-segment length, endpoints, and Shapel
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import cast
+from typing import cast, overload
 
 import numpy as np
 from array_type import NumericArray
@@ -124,6 +124,12 @@ class Lines2D(Line2DBase[NumericArray, list[LineString]]):
 
     def __len__(self) -> int:
         return int(self.value.shape[0])
+
+    @overload
+    def __getitem__(self, index: int) -> Line2D: ...
+
+    @overload
+    def __getitem__(self, index: slice) -> Lines2D: ...
 
     def __getitem__(self, index: int | slice) -> Line2D | Lines2D:
         result = self.value[index]

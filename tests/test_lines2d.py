@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import assert_type
+
 import numpy as np
 import pytest
 
@@ -106,11 +108,13 @@ class TestLines2D:
 
     def test_integer_index_returns_line(self, lines: Lines2D) -> None:
         item = lines[0]
+        assert_type(item, Line2D)
         assert isinstance(item, Line2D)
         assert item.length == pytest.approx(5.0)
 
     def test_slice_returns_lines(self, lines: Lines2D) -> None:
         sliced = lines[1:]
+        assert_type(sliced, Lines2D)
         assert isinstance(sliced, Lines2D)
         np.testing.assert_allclose(sliced.length, [1.0, 0.0])
 

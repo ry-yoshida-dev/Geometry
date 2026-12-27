@@ -9,6 +9,7 @@ from array_type import BoolArray, FloatArray, NumericArray
 from shapely.geometry import Polygon
 
 from .box import Box2D
+from .crop_slice import CropSlice
 from .format import Box2DFormat
 from .utils import (
     ArrayMask,
@@ -420,13 +421,13 @@ class Boxes2D(Generic[ArrayT]):  # noqa: UP046
         )
 
     @property
-    def crop_slice(self: Boxes2D[FloatArray]) -> list[tuple[slice, slice]]:
+    def crop_slice(self: Boxes2D[FloatArray]) -> list[CropSlice]:
         """
         Integer slice pairs for cropping a 2D image per box.
 
         Returns
         -------
-        list[tuple[slice, slice]]
+        list[CropSlice]
             Length N; each element is (yslice, xslice) for NumPy
             image[yslice, xslice] indexing.
 
@@ -443,7 +444,7 @@ class Boxes2D(Generic[ArrayT]):  # noqa: UP046
                 f"crop_slice requires non-negative edges, but rows {negative_rows.tolist()} have negative edges"
             )
         return [
-            (slice(int(y_min), int(y_max)), slice(int(x_min), int(x_max)))
+            (slice(int(y_min), int(y_max), None), slice(int(x_min), int(x_max), None))
             for x_min, y_min, x_max, y_max in rounded_edges
         ]
 

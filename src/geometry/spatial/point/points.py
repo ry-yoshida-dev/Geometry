@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import cast
+from typing import cast, overload
 
 from array_type import NumericArray
 from scipy.spatial.distance import cdist
@@ -146,6 +146,12 @@ class Points3D(Point3DBase[NumericArray]):
 
     def __len__(self) -> int:
         return len(self.value)
+
+    @overload
+    def __getitem__(self, index: int) -> Point3D: ...
+
+    @overload
+    def __getitem__(self, index: slice) -> Points3D: ...
 
     def __getitem__(self, index: int | slice) -> Point3D | Points3D:
         result = self.value[index]

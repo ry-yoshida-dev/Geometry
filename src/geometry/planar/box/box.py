@@ -7,6 +7,7 @@ from array_type import NumericArray
 from shapely.geometry import Polygon
 
 from ...array_types import NumericScalar
+from .crop_slice import CropSlice
 from .format import Box2DFormat
 from .utils import BboxCalculator, Box2dConverter, BoxGeometry
 
@@ -205,7 +206,7 @@ class Box2D:
         )
 
     @property
-    def crop_slice(self) -> tuple[slice, slice]:
+    def crop_slice(self) -> CropSlice:
         """
         Integer slice pair for cropping a 2D image with NumPy indexing.
 
@@ -214,7 +215,7 @@ class Box2D:
 
         Returns
         -------
-        tuple[slice, slice]
+        CropSlice
             (yslice, xslice) from rounded box edges in pixel coordinates.
 
         Raises
@@ -232,7 +233,7 @@ class Box2D:
                 f"crop_slice requires non-negative edges, but got x1={x_min}, y1={y_min}, x2={x_max}, y2={y_max}"
             )
 
-        return (slice(y_min, y_max), slice(x_min, x_max))
+        return (slice(y_min, y_max, None), slice(x_min, x_max, None))
 
     @property
     def shapely(self) -> Polygon:

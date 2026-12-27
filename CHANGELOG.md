@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `CropSlice`, the type of `Box2D.crop_slice` and of the elements of `Boxes2D.crop_slice`, whose bounds are `int` instead of `Any`.
+
+### Changed
+
+- Indexing `Points2D`, `Vectors2D`, `Lines2D`, `Points3D` and `Lines3D` is typed by the index: an `int` gives the single object and a `slice` the batch, so callers no longer need `isinstance` or `cast`.
+
 ## [0.3.1] - 2026-12-27
 
 ### Fixed

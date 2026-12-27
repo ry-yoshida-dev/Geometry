@@ -10,6 +10,7 @@ Axis-aligned 2D bounding boxes in absolute pixel coordinates (x right, y down). 
 |-----------|-------------|
 | [box.py](./box.py) | `Box2D`, a single box with `value` of shape `(4,)`. |
 | [boxes.py](./boxes.py) | `Boxes2D`, a batch with `value` of shape `(N, 4)` or `(..., N, 4)`. |
+| [crop_slice.py](./crop_slice.py) | `CropSlice`, the row and column slices that crop a box out of an image. |
 | [format.py](./format.py) | `Box2DFormat` enum and its aliases. |
 | [utils/](./utils/README.md) | Formulas, conversion and IoU metrics on plain arrays. |
 
