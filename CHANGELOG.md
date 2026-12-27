@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** renamed classes whose names did not say what they do. Behavior is unchanged.
+
+  | Before | After |
+  |---|---|
+  | `Geometry2DMeasure` (`planar/measure.py`) | `ShapeDistanceCalculator` (`planar/shape_distance_calculator.py`) |
+  | `GeometryRotationMatrix` (`utils/rotation.py`) | `AxisRotationFactory` (`utils/axis_rotation_factory.py`) |
+  | `NormalValue` (`spatial/normal/normal_value.py`) | `SurfaceNormal` (`spatial/normal/vector.py`) |
+  | Abstract `Line2D`, `Point2D`, `Vector2D` in each `planar/*/base.py` | `Line2DBase`, `Point2DBase`, `Vector2DBase` |
+  | Abstract `Line3D`, `Point3D`, `Vector3D` in each `spatial/*/base.py` | `Line3DBase`, `Point3DBase`, `Vector3DBase` |
+
+  The concrete `Line2D`, `Point2D`, `Vector2D`, `Line3D`, `Point3D` and `Vector3D` keep their names.
+
 ## [0.3.1] - 2026-12-27
 
 ### Fixed

@@ -8,6 +8,6 @@
 
 | Component | Description |
 |-----------|-------------|
-| [base.py](./base.py) | Abstract `Line2D` with length typed as `float` or `np.ndarray` per batch. |
+| [base.py](./base.py) | Abstract `Line2DBase` with length typed as `float` or `np.ndarray` per batch. |
 | [line.py](./line.py) | One segment — `value` shape `(2, 2)`. |
 | [lines.py](./lines.py) | Batch — `value` shape `(N, 2, 2)`. |

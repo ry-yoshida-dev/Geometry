@@ -14,7 +14,7 @@ from .line import (
 )
 from .normal import (
     NormalMap,
-    NormalValue,
+    SurfaceNormal,
 )
 from .point import (
     Point3D,
@@ -37,7 +37,7 @@ __all__ = [
     "Line3D",
     "Lines3D",
     "NormalMap",
-    "NormalValue",
+    "SurfaceNormal",
     "OrthonormalBasis",
     "Point3D",
     "Points3D",

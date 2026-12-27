@@ -4,9 +4,9 @@ from handedness_rotation import IntrinsicRotationOrder, SingleHandedRotation
 from rotation import RotationMatrix
 
 
-class GeometryRotationMatrix:
+class AxisRotationFactory:
     """
-    Rotation matrices around the coordinate axes.
+    Creates rotation matrices around the coordinate axes.
 
     A positive angle turns by the grip rule of the hand of ``coordinate_system``, so
     the matrix is the same for either handedness.
@@ -160,15 +160,15 @@ class GeometryRotationMatrix:
         SingleHandedRotation[RotationMatrix]
             Composite rotation matrix.
         """
-        Rx = GeometryRotationMatrix.register_from_x_radian(
+        Rx = AxisRotationFactory.register_from_x_radian(
             x_radian=x_radian, coordinate_system=coordinate_system
         )
-        Ry = GeometryRotationMatrix.register_from_y_radian(
+        Ry = AxisRotationFactory.register_from_y_radian(
             y_radian=y_radian, coordinate_system=coordinate_system
         )
-        Rz = GeometryRotationMatrix.register_from_z_radian(
+        Rz = AxisRotationFactory.register_from_z_radian(
             z_radian=z_radian, coordinate_system=coordinate_system
         )
-        return GeometryRotationMatrix.from_Rx_Ry_Rz(
+        return AxisRotationFactory.from_Rx_Ry_Rz(
             Rx=Rx, Ry=Ry, Rz=Rz, order=order, coordinate_system=coordinate_system
         )

@@ -2,9 +2,9 @@ from .line import Line2D
 from .point import Point2D, Points2D
 
 
-class Geometry2DMeasure:
+class ShapeDistanceCalculator:
     """
-    Distance measurement between 2D shapes.
+    Calculates the distance between 2D shapes.
     """
 
     @staticmethod

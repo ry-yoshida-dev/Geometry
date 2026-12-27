@@ -24,6 +24,6 @@ Unit tests for the `geometry` package, one file per primitive or behavior.
 | [test_points2d_contains.py](test_points2d_contains.py) | Tests for 2D point containment checks. |
 | [test_points3d.py](test_points3d.py) | Tests for 3D points. |
 | [test_polar_coordinate.py](test_polar_coordinate.py) | Tests for polar coordinates. |
-| [test_rotation.py](test_rotation.py) | Tests for rotation matrix helpers. |
+| [test_axis_rotation_factory.py](test_axis_rotation_factory.py) | Tests for rotation matrix helpers. |
 | [test_vectors2d.py](test_vectors2d.py) | Tests for 2D vectors. |
 | [test_vectors3d.py](test_vectors3d.py) | Tests for 3D vectors. |

@@ -1,4 +1,4 @@
-"""Tests for NormalMap and NormalValue."""
+"""Tests for NormalMap and SurfaceNormal."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ import pytest
 from geometry.spatial import (
     CartesianCoordinateSystem,
     NormalMap,
-    NormalValue,
     SoftwareCoordinateSystem,
+    SurfaceNormal,
 )
 
 
@@ -105,19 +105,21 @@ class TestNormalMapConversion:
             )
 
 
-class TestNormalValue:
+class TestSurfaceNormal:
     """Pixel access and validation."""
 
-    def test_getitem_returns_normal_value(self, normal_map: NormalMap) -> None:
-        normal_value = normal_map[0, 1]
-        assert isinstance(normal_value, NormalValue)
-        np.testing.assert_allclose(normal_value.value, [1.0, 0.0, 0.0])
-        assert normal_value.coordinate_system is normal_map.coordinate_system
+    def test_getitem_returns_surface_normal(self, normal_map: NormalMap) -> None:
+        surface_normal = normal_map[0, 1]
+        assert isinstance(surface_normal, SurfaceNormal)
+        np.testing.assert_allclose(surface_normal.value, [1.0, 0.0, 0.0])
+        assert surface_normal.coordinate_system is normal_map.coordinate_system
 
     def test_invalid_shape_raises(self, z_up_system: CartesianCoordinateSystem) -> None:
         with pytest.raises(ValueError):
-            NormalValue(value=np.array([0.0, 1.0]), coordinate_system=z_up_system)
+            SurfaceNormal(value=np.array([0.0, 1.0]), coordinate_system=z_up_system)
 
     def test_out_of_range_raises(self, z_up_system: CartesianCoordinateSystem) -> None:
         with pytest.raises(ValueError):
-            NormalValue(value=np.array([0.0, 0.0, 2.0]), coordinate_system=z_up_system)
+            SurfaceNormal(
+                value=np.array([0.0, 0.0, 2.0]), coordinate_system=z_up_system
+            )

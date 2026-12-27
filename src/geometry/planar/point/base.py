@@ -19,7 +19,7 @@ from ...array_types import NumericScalar
 
 
 @dataclass
-class Point2D[T: (NumericScalar, NumericArray), G: BaseGeometry](ABC):
+class Point2DBase[T: (NumericScalar, NumericArray), G: BaseGeometry](ABC):
     """
     Abstract single point or batch stored as a NumPy array.
 

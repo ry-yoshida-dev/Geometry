@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, cast
 from array_type import NumericArray
 
 from ...array_types import NumericScalar
-from .base import Point3D as Point3DBase
+from .base import Point3DBase
 
 if TYPE_CHECKING:
     from ..vector import Vector3D

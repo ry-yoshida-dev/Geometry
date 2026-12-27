@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from geometry.planar import Geometry2DMeasure, Line2D, Point2D, Points2D, Vector2D
+from geometry.planar import Line2D, Point2D, Points2D, ShapeDistanceCalculator, Vector2D
 
 
 @pytest.fixture
@@ -137,21 +137,25 @@ class TestPoints2DCollection:
         assert len(unit_square) == 4
 
 
-class TestGeometry2DMeasure:
+class TestShapeDistanceCalculator:
     """Shapely-backed distances between planar shapes."""
 
     def test_point_to_point(self) -> None:
         first = Point2D(value=np.array([0.0, 0.0]))
         second = Point2D(value=np.array([3.0, 4.0]))
-        assert Geometry2DMeasure.measure_distance(first, second) == pytest.approx(5.0)
+        assert ShapeDistanceCalculator.measure_distance(first, second) == pytest.approx(
+            5.0
+        )
 
     def test_point_to_line(self) -> None:
         point = Point2D(value=np.array([5.0, 3.0]))
         line = Line2D(value=np.array([[0.0, 0.0], [10.0, 0.0]]))
-        assert Geometry2DMeasure.measure_distance(point, line) == pytest.approx(3.0)
+        assert ShapeDistanceCalculator.measure_distance(point, line) == pytest.approx(
+            3.0
+        )
 
     def test_point_inside_polygon_is_zero(self, unit_square: Points2D) -> None:
         point = Point2D(value=np.array([0.5, 0.5]))
-        assert Geometry2DMeasure.measure_distance(point, unit_square) == pytest.approx(
-            0.0
-        )
+        assert ShapeDistanceCalculator.measure_distance(
+            point, unit_square
+        ) == pytest.approx(0.0)

@@ -1,5 +1,5 @@
 """
-Batch of 2D vectors (N rows, two columns) extending base.Vector2D.
+Batch of 2D vectors (N rows, two columns) extending base.Vector2DBase.
 
 Validates shape (N, 2) and provides per-row components and Euclidean norms.
 """
@@ -13,7 +13,7 @@ from typing import cast
 import numpy as np
 from array_type import FloatArray, NumericArray
 
-from .base import Vector2D as Vector2DBase
+from .base import Vector2DBase
 from .vector import Vector2D
 
 

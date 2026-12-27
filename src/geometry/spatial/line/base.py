@@ -15,7 +15,7 @@ from array_type import NumericArray
 
 
 @dataclass
-class Line3D[T: (float, NumericArray)](ABC):
+class Line3DBase[T: (float, NumericArray)](ABC):
     """
     Abstract line segment or batch stored as a NumPy array.
 

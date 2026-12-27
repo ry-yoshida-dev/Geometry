@@ -17,7 +17,7 @@ from ...array_types import NumericScalar
 
 
 @dataclass
-class Vector3D[T: (NumericScalar, NumericArray)](ABC):
+class Vector3DBase[T: (NumericScalar, NumericArray)](ABC):
     """
     Abstract single vector or batch stored as a NumPy array.
 

@@ -8,6 +8,6 @@
 
 | Component | Description |
 |-----------|-------------|
-| [base.py](./base.py) | Abstract `Line3D` over `float` or `NumericArray`. |
+| [base.py](./base.py) | Abstract `Line3DBase` over `float` or `NumericArray`. |
 | [line.py](./line.py) | Single segment — `value` shape `(2, 3)`; start/end points, direction vector, length. |
 | [lines.py](./lines.py) | Batch — `value` shape `(N, 2, 3)`; start/end points, lengths, centers, direction vectors. |

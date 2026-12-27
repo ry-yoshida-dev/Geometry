@@ -7,7 +7,7 @@ from array_type import NumericArray
 
 from ..point import Point3D
 from ..vector import Vector3D
-from .base import Line3D as Line3DBase
+from .base import Line3DBase
 
 
 @dataclass

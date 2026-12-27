@@ -15,7 +15,7 @@ from array_type import NumericArray
 
 from ...array_types import NumericScalar
 from ..point import Point2D
-from .base import Vector2D as Vector2DBase
+from .base import Vector2DBase
 
 if TYPE_CHECKING:
     from ..line import Line2D

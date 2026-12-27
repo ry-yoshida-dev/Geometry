@@ -18,7 +18,7 @@ from ...array_types import NumericScalar
 
 
 @dataclass
-class Vector2D[T: (NumericScalar, NumericArray)](ABC):
+class Vector2DBase[T: (NumericScalar, NumericArray)](ABC):
     """
     Abstract single vector or batch stored as a NumPy array.
 

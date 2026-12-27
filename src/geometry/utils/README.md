@@ -8,4 +8,4 @@ This module provides utility functions for geometry operations, including rotati
 
 | Component | Description |
 |-----------|-------------|
-| [rotation.py](./rotation.py) | Utilities for creating rotation matrices from angles around X, Y, and Z axes. |
+| [axis_rotation_factory.py](./axis_rotation_factory.py) | `AxisRotationFactory`, creates rotation matrices from angles around X, Y, and Z axes. |
