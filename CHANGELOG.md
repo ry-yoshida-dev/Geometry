@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.1] - Unreleased
+
+### Fixed
+
+- `GeometryRotationMatrix` returned the inverse rotation for `CoordinateHandedness.LEFT`: `register_from_x_radian`, `register_from_y_radian`, `register_from_z_radian` and `from_xyz_angles` turned by the negative of the angle given. The matrix is now the same for either handedness, as `handedness_rotation` defines it. **Results for `LEFT` change direction;** code that negated its angles to make up for this must stop. Results for `RIGHT` are unchanged.
+
 ## [0.3.0] - 2026-12-27
 
 ### Added

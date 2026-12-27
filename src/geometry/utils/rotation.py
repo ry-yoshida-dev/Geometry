@@ -1,5 +1,5 @@
 import numpy as np
-from cartesian_axis import CoordinateHandedness
+from cartesian_axis import Axis, CoordinateHandedness
 from handedness_rotation import IntrinsicRotationOrder, SingleHandedRotation
 from rotation import RotationMatrix
 
@@ -7,6 +7,9 @@ from rotation import RotationMatrix
 class GeometryRotationMatrix:
     """
     Rotation matrices around the coordinate axes.
+
+    A positive angle turns by the grip rule of the hand of ``coordinate_system``, so
+    the matrix is the same for either handedness.
     """
 
     @staticmethod
@@ -29,17 +32,8 @@ class GeometryRotationMatrix:
         SingleHandedRotation[RotationMatrix]
             Rotation matrix tagged with ``coordinate_system``.
         """
-        cos = np.cos(x_radian)
-        sin = np.sin(x_radian)
-        match coordinate_system:
-            case CoordinateHandedness.RIGHT:
-                value = np.array([[1, 0, 0], [0, cos, -sin], [0, sin, cos]])
-            case CoordinateHandedness.LEFT:
-                value = np.array([[1, 0, 0], [0, cos, sin], [0, -sin, cos]])
-
-        return SingleHandedRotation(
-            rotation=RotationMatrix(value=value),
-            coordinate_handedness=coordinate_system,
+        return SingleHandedRotation.from_axis_angle(
+            RotationMatrix, Axis.X, x_radian, coordinate_system
         )
 
     @staticmethod
@@ -62,17 +56,8 @@ class GeometryRotationMatrix:
         SingleHandedRotation[RotationMatrix]
             Rotation matrix tagged with ``coordinate_system``.
         """
-        cos = np.cos(y_radian)
-        sin = np.sin(y_radian)
-        match coordinate_system:
-            case CoordinateHandedness.RIGHT:
-                value = np.array([[cos, 0, sin], [0, 1, 0], [-sin, 0, cos]])
-            case CoordinateHandedness.LEFT:
-                value = np.array([[cos, 0, -sin], [0, 1, 0], [sin, 0, cos]])
-
-        return SingleHandedRotation(
-            rotation=RotationMatrix(value=value),
-            coordinate_handedness=coordinate_system,
+        return SingleHandedRotation.from_axis_angle(
+            RotationMatrix, Axis.Y, y_radian, coordinate_system
         )
 
     @staticmethod
@@ -95,16 +80,8 @@ class GeometryRotationMatrix:
         SingleHandedRotation[RotationMatrix]
             Rotation matrix tagged with ``coordinate_system``.
         """
-        cos = np.cos(z_radian)
-        sin = np.sin(z_radian)
-        match coordinate_system:
-            case CoordinateHandedness.RIGHT:
-                value = np.array([[cos, -sin, 0], [sin, cos, 0], [0, 0, 1]])
-            case CoordinateHandedness.LEFT:
-                value = np.array([[cos, sin, 0], [-sin, cos, 0], [0, 0, 1]])
-        return SingleHandedRotation(
-            rotation=RotationMatrix(value=value),
-            coordinate_handedness=coordinate_system,
+        return SingleHandedRotation.from_axis_angle(
+            RotationMatrix, Axis.Z, z_radian, coordinate_system
         )
 
     @staticmethod
