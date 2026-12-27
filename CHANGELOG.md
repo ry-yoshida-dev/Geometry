@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.0] - 2026-12-27
+
+### Added
+
+- `Boxes2D` is generic over the array it holds, `Boxes2D[Float64Array]` or `Boxes2D[torch.Tensor]`, and returns that type from every quantity. Batches of shape `(..., N, 4)` are accepted.
+- `Boxes2D.is_valid`, `validated`, `with_format`, `clipped` and `concatenate`, and selection by masks, integer arrays and tuples of them.
+- Calling `Box2D(value, box_format)` or `Boxes2D(value, box_format)` directly. For `Boxes2D` this checks only the shape; `register` still rejects empty boxes.
+- `Box2dConverter.centers`, for boxes of any array library.
+
+### Changed
+
+- **Breaking for type checkers:** the annotation `Boxes2D` needs its array type, such as `Boxes2D[FloatArray]`.
+- `Box2dConverter.convert` promotes integer NumPy arrays to float64 before computing, like `convert_format`.
+
+### Removed
+
+- **Breaking:** the classes per format (`Box2D_XYXY`, `Boxes2D_XYXY` and those of XYWH, UVWH, UVAH and UVSR), their subpackages, and the abstract `planar.box.base.Box2D`. Use `Box2D` and `Boxes2D`, whose `box_format` tells the format.
+
 ## 0.2.1
 
 ### Fixed
