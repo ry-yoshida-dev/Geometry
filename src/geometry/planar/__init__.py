@@ -5,6 +5,7 @@ from .box import (
     Box2DFormat,
     BoxArray,
     Boxes2D,
+    CropSlice,
 )
 from .line import Line2D, Lines2D
 from .point import Point2D, Points2D
@@ -19,6 +20,7 @@ __all__ = [
     "Box2dConverter",
     "BoxArray",
     "Boxes2D",
+    "CropSlice",
     "ShapeDistanceCalculator",
     "Line2D",
     "Lines2D",

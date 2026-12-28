@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from typing import assert_type
+
 import numpy as np
 import pytest
 
-from geometry.planar.box import Box2D, Box2DFormat, Boxes2D
+from geometry.planar.box import Box2D, Box2DFormat, Boxes2D, CropSlice
 
 
 class TestBox2DCropSlice:
@@ -15,6 +17,7 @@ class TestBox2DCropSlice:
         box = Box2D.register(
             value=np.array([2.0, 3.0, 7.0, 9.0]), box2d_format=Box2DFormat.XYXY
         )
+        assert_type(box.crop_slice, CropSlice)
         assert box.crop_slice == (slice(3, 9), slice(2, 7))
 
     def test_xywh_crop_slice_crops_expected_shape(self) -> None:
@@ -61,7 +64,10 @@ class TestBoxes2DCropSlice:
         boxes = Boxes2D.register(
             value=np.array([[2, 3, 5, 6]]), box2d_format=Box2DFormat.XYWH
         )
+        assert_type(boxes.crop_slice, list[CropSlice])
         y_slice, x_slice = boxes.crop_slice[0]
+        assert_type(y_slice.start, int)
+        assert_type(x_slice.stop, int)
         for bound in (y_slice.start, y_slice.stop, x_slice.start, x_slice.stop):
             assert type(bound) is int
 

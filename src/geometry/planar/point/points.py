@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from dataclasses import dataclass
+from typing import overload
 
 import numpy as np
 from array_type import NumericArray
@@ -111,6 +112,12 @@ class Points2D(Point2DBase[NumericArray, Polygon]):
 
     def __len__(self) -> int:
         return len(self.value)
+
+    @overload
+    def __getitem__(self, index: int) -> Point2D: ...
+
+    @overload
+    def __getitem__(self, index: slice) -> Points2D: ...
 
     def __getitem__(
         self,

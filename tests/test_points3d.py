@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import assert_type
+
 import numpy as np
 import pytest
 
@@ -71,9 +73,11 @@ class TestPoints3D:
 
     def test_indexing(self, points: Points3D) -> None:
         item = points[1]
+        assert_type(item, Point3D)
         assert isinstance(item, Point3D)
         assert item.tuple == (3.0, 4.0, 0.0)
         sliced = points[:2]
+        assert_type(sliced, Points3D)
         assert isinstance(sliced, Points3D)
         assert len(sliced) == 2
 

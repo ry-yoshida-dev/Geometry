@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import assert_type
+
 import numpy as np
 import pytest
 
@@ -74,8 +76,10 @@ class TestLines3D:
     def test_indexing(self, lines: Lines3D) -> None:
         assert len(lines) == 2
         item = lines[0]
+        assert_type(item, Line3D)
         assert isinstance(item, Line3D)
         assert item.length == pytest.approx(3.0)
         sliced = lines[1:]
+        assert_type(sliced, Lines3D)
         assert isinstance(sliced, Lines3D)
         assert len(sliced) == 1

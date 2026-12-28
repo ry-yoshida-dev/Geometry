@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import cast
+from typing import cast, overload
 
 import numpy as np
 from array_type import NumericArray
@@ -89,6 +89,12 @@ class Lines3D(Line3DBase[NumericArray]):
 
     def __len__(self) -> int:
         return int(self.value.shape[0])
+
+    @overload
+    def __getitem__(self, index: int) -> Line3D: ...
+
+    @overload
+    def __getitem__(self, index: slice) -> Lines3D: ...
 
     def __getitem__(self, index: int | slice) -> Line3D | Lines3D:
         result = self.value[index]
