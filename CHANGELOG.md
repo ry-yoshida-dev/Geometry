@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-28
+
 ### Added
 
 - `CropSlice`, the type of `Box2D.crop_slice` and of the elements of `Boxes2D.crop_slice`, whose bounds are `int` instead of `Any`.
