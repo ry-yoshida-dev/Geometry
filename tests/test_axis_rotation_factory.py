@@ -1,4 +1,4 @@
-"""Tests for GeometryRotationMatrix composition."""
+"""Tests for AxisRotationFactory composition."""
 
 from __future__ import annotations
 
@@ -9,18 +9,18 @@ from handedness_rotation import IntrinsicRotationOrder, SingleHandedRotation
 from rotation import RotationMatrix
 from scipy.spatial.transform import Rotation
 
-from geometry.utils.rotation import GeometryRotationMatrix
+from geometry.utils.axis_rotation_factory import AxisRotationFactory
 
 X_RADIAN: float = 0.3
 Y_RADIAN: float = -0.7
 Z_RADIAN: float = 1.1
 
 
-class TestGeometryRotationMatrix:
+class TestAxisRotationFactory:
     """Composite rotations must follow the intrinsic convention."""
 
     def test_returns_rotation_matrix(self) -> None:
-        matrix = GeometryRotationMatrix.from_xyz_angles(X_RADIAN, Y_RADIAN, Z_RADIAN)
+        matrix = AxisRotationFactory.from_xyz_angles(X_RADIAN, Y_RADIAN, Z_RADIAN)
         assert isinstance(matrix, SingleHandedRotation)
         assert isinstance(matrix.rotation, RotationMatrix)
         assert matrix.is_right_handed
@@ -28,7 +28,7 @@ class TestGeometryRotationMatrix:
     @pytest.mark.parametrize("order", list(IntrinsicRotationOrder))
     def test_matches_scipy_intrinsic_euler(self, order: IntrinsicRotationOrder) -> None:
         angles: dict[str, float] = {"X": X_RADIAN, "Y": Y_RADIAN, "Z": Z_RADIAN}
-        matrix = GeometryRotationMatrix.from_xyz_angles(
+        matrix = AxisRotationFactory.from_xyz_angles(
             X_RADIAN, Y_RADIAN, Z_RADIAN, order=order
         )
         expected = Rotation.from_euler(
@@ -41,9 +41,9 @@ class TestGeometryRotationMatrix:
         self, handedness: CoordinateHandedness
     ) -> None:
         rotations = [
-            GeometryRotationMatrix.register_from_x_radian(X_RADIAN, handedness),
-            GeometryRotationMatrix.register_from_y_radian(Y_RADIAN, handedness),
-            GeometryRotationMatrix.register_from_z_radian(Z_RADIAN, handedness),
+            AxisRotationFactory.register_from_x_radian(X_RADIAN, handedness),
+            AxisRotationFactory.register_from_y_radian(Y_RADIAN, handedness),
+            AxisRotationFactory.register_from_z_radian(Z_RADIAN, handedness),
         ]
         assert all(
             rotation.coordinate_handedness is handedness for rotation in rotations
@@ -59,7 +59,7 @@ class TestGeometryRotationMatrix:
         self, order: IntrinsicRotationOrder
     ) -> None:
         left, right = (
-            GeometryRotationMatrix.from_xyz_angles(
+            AxisRotationFactory.from_xyz_angles(
                 X_RADIAN,
                 Y_RADIAN,
                 Z_RADIAN,

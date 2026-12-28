@@ -1,5 +1,5 @@
 """
-Batch of 2D line segments (N segments, two endpoints each) extending base.Line2D.
+Batch of 2D line segments (N segments, two endpoints each) extending base.Line2DBase.
 
 Validates shape (N, 2, 2) and provides per-segment length, endpoints, and Shapely access.
 """
@@ -14,7 +14,7 @@ from array_type import NumericArray
 from shapely.geometry import LineString
 
 from ..point import Points2D
-from .base import Line2D as Line2DBase
+from .base import Line2DBase
 from .line import Line2D
 
 

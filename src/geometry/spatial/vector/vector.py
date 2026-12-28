@@ -11,7 +11,7 @@ from ...array_types import NumericScalar
 if TYPE_CHECKING:
     from .normalized_orthogonal_vectors import OrthonormalBasis
 from ..point import Point3D
-from .base import Vector3D as Vector3DBase
+from .base import Vector3DBase
 
 
 @dataclass

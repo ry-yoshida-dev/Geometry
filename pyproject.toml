@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "geometry"
-version = "0.3.1"
+version = "0.4.0"
 authors = [
   { name = "Ryuto Yoshida" },
 ]
@@ -23,7 +23,7 @@ dependencies = [
     "scipy",
     "shapely",
     "units>=0.1.0",
-    "rotation>=0.1.0",
+    "rotation>=0.4.0",
     "cartesian-axis-3d>=0.0.1",
     "handedness-rotation>=0.1.1",
     "array-type>=0.1.0",

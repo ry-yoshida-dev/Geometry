@@ -15,7 +15,7 @@ from array_type import NumericArray
 from shapely.geometry import Point as ShapelyPoint
 
 from ...array_types import NumericScalar
-from .base import Point2D as Point2DBase
+from .base import Point2DBase
 
 if TYPE_CHECKING:
     from ..vector import Vector2D

@@ -8,9 +8,9 @@ from .box import (
     CropSlice,
 )
 from .line import Line2D, Lines2D
-from .measure import Geometry2DMeasure
 from .point import Point2D, Points2D
 from .polar import PolarCoordinate
+from .shape_distance_calculator import ShapeDistanceCalculator
 from .vector import Vector2D, Vector2DPair, Vectors2D
 
 __all__ = [
@@ -21,7 +21,7 @@ __all__ = [
     "BoxArray",
     "Boxes2D",
     "CropSlice",
-    "Geometry2DMeasure",
+    "ShapeDistanceCalculator",
     "Line2D",
     "Lines2D",
     "Point2D",

@@ -7,7 +7,7 @@ from typing import cast, overload
 from array_type import NumericArray
 from scipy.spatial.distance import cdist
 
-from .base import Point3D as Point3DBase
+from .base import Point3DBase
 from .point import Point3D
 
 

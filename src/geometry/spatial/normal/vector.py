@@ -7,14 +7,14 @@ from cartesian_axis import CartesianCoordinateSystem
 
 
 @dataclass
-class NormalValue:
+class SurfaceNormal:
     """
-    A class representing a normal value.
+    One surface normal with its coordinate system.
 
     Parameters
     ----------
     value: FloatArray
-        The normal value represented 3D vector in [-1, 1] value range.
+        The normal as a 3D vector in [-1, 1] value range.
     coordinate_system: CartesianCoordinateSystem
         The coordinate system.
     """
@@ -33,4 +33,4 @@ class NormalValue:
             )
 
     def __str__(self) -> str:
-        return f"NormalValue(value={self.value}, coordinate_handedness={self.coordinate_system.coordinate_handedness}, axis_orientation={self.coordinate_system.axis_orientation})"
+        return f"SurfaceNormal(value={self.value}, coordinate_handedness={self.coordinate_system.coordinate_handedness}, axis_orientation={self.coordinate_system.axis_orientation})"

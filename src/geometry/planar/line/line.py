@@ -16,7 +16,7 @@ from shapely.geometry import LineString
 
 from ..point import Point2D, Points2D
 from ..vector import Vector2D
-from .base import Line2D as Line2DBase
+from .base import Line2DBase
 
 
 @dataclass

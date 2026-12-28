@@ -8,7 +8,7 @@
 
 | Component | Description |
 |-----------|-------------|
-| [base.py](./base.py) | Abstract `Vector2D` over `NumericScalar` or `NumericArray`. |
+| [base.py](./base.py) | Abstract `Vector2DBase` over `NumericScalar` or `NumericArray`. |
 | [vector.py](./vector.py) | Single vector — `value` shape `(2,)`; norm, unit vector, orthogonality/parallelism, conversion to `Line2D`. |
 | [vectors.py](./vectors.py) | Batch — `value` shape `(N, 2)`; per-row components and norms. |
 | [vector_pair.py](./vector_pair.py) | `Vector2DPair` for angle, dot/cross product, and orthogonality/parallelism between two vectors. |

@@ -1,7 +1,7 @@
 from .normal_map import NormalMap
-from .normal_value import NormalValue
+from .vector import SurfaceNormal
 
 __all__ = [
     "NormalMap",
-    "NormalValue",
+    "SurfaceNormal",
 ]

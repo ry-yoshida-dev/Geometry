@@ -1,5 +1,5 @@
 """
-Batch of 2D points (N rows, two columns) extending base.Point2D.
+Batch of 2D points (N rows, two columns) extending base.Point2DBase.
 
 Validates shape (N, 2), provides column-wise x/y, convex hull helpers, and
 Shapely polygon access when the collection is interpreted as a boundary.
@@ -18,7 +18,7 @@ from scipy.spatial.distance import cdist
 from shapely.geometry import Polygon
 
 from ...array_types import NumericScalar
-from .base import Point2D as Point2DBase
+from .base import Point2DBase
 from .point import Point2D
 
 

@@ -6,7 +6,7 @@ import numpy as np
 from array_type import BoolArray, FloatArray
 from cartesian_axis import CartesianCoordinateSystem
 
-from .normal_value import NormalValue
+from .vector import SurfaceNormal
 
 
 @dataclass
@@ -42,7 +42,7 @@ class NormalMap:
                 f"Normal map must be in [-1, 1] value range, got {self.value.min()} and {self.value.max()}"
             )
 
-    def __getitem__(self, indices: tuple[int, int]) -> NormalValue:
+    def __getitem__(self, indices: tuple[int, int]) -> SurfaceNormal:
         """
         Get the normal map at the given indices.
 
@@ -53,11 +53,11 @@ class NormalMap:
 
         Returns
         -------
-        NormalValue:
+        SurfaceNormal:
             The normal value at the given indices.
         """
         value = self.value[indices]
-        return NormalValue(
+        return SurfaceNormal(
             value=value,
             coordinate_system=self.coordinate_system,
         )

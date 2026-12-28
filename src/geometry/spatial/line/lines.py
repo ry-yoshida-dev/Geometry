@@ -8,7 +8,7 @@ from array_type import NumericArray
 
 from ..point import Points3D
 from ..vector import Vectors3D
-from .base import Line3D as Line3DBase
+from .base import Line3DBase
 from .line import Line3D
 
 

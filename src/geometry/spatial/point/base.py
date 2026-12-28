@@ -17,7 +17,7 @@ from ...array_types import NumericScalar
 
 
 @dataclass
-class Point3D[T: (NumericScalar, NumericArray)](ABC):
+class Point3DBase[T: (NumericScalar, NumericArray)](ABC):
     """
     Abstract single point or batch stored as a NumPy array.
 
