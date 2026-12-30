@@ -88,7 +88,7 @@ class Points3D(Point3DBase[NumericArray]):
         -------
         Points3D: The scaled points.
         """
-        return Points3D(value=IntegerWidener.for_sum(self.value) * scale)
+        return Points3D(value=IntegerWidener.for_sum(self.value, scale) * scale)
 
     def __add__(self, other: Points3D) -> Points3D:
         """
@@ -99,7 +99,9 @@ class Points3D(Point3DBase[NumericArray]):
         other: Points3D
             The other points.
         """
-        return Points3D(value=IntegerWidener.for_sum(self.value) + other.value)
+        return Points3D(
+            value=IntegerWidener.for_sum(self.value, other.value) + other.value
+        )
 
     def __sub__(self, other: Points3D) -> Points3D:
         """
@@ -110,7 +112,9 @@ class Points3D(Point3DBase[NumericArray]):
         other: Points3D
             The other points.
         """
-        return Points3D(value=IntegerWidener.for_sum(self.value) - other.value)
+        return Points3D(
+            value=IntegerWidener.for_sum(self.value, other.value) - other.value
+        )
 
     def __mul__(self, other: float) -> Points3D:
         """

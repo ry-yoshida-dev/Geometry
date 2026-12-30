@@ -98,7 +98,9 @@ class Point3D(Point3DBase[NumericScalar]):
         return [self.x, self.y, self.z]
 
     def __add__(self, other: Point3D) -> Point3D:
-        return Point3D(value=IntegerWidener.for_sum(self.value) + other.value)
+        return Point3D(
+            value=IntegerWidener.for_sum(self.value, other.value) + other.value
+        )
 
     def __sub__(self, other: Point3D) -> Vector3D:
         """
@@ -111,5 +113,5 @@ class Point3D(Point3DBase[NumericScalar]):
         """
         from ..vector import Vector3D
 
-        subtraction = IntegerWidener.for_sum(self.value) - other.value
+        subtraction = IntegerWidener.for_sum(self.value, other.value) - other.value
         return Vector3D(value=subtraction)

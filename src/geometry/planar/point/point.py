@@ -139,7 +139,7 @@ class Point2D(Point2DBase[NumericScalar, ShapelyPoint]):
         NumericArray
             Shape (2,); sum of the two value arrays.
         """
-        return IntegerWidener.for_sum(self.value) + other.value
+        return IntegerWidener.for_sum(self.value, other.value) + other.value
 
     def __sub__(self, other: Point2D) -> Vector2D:
         """
@@ -157,7 +157,9 @@ class Point2D(Point2DBase[NumericScalar, ShapelyPoint]):
         """
         from ..vector import Vector2D
 
-        return Vector2D(value=IntegerWidener.for_sum(self.value) - other.value)
+        return Vector2D(
+            value=IntegerWidener.for_sum(self.value, other.value) - other.value
+        )
 
     def __mul__(self, other: float) -> NumericArray:
         """
@@ -173,4 +175,4 @@ class Point2D(Point2DBase[NumericScalar, ShapelyPoint]):
         NumericArray
             Shape (2,); scaled coordinates.
         """
-        return IntegerWidener.for_sum(self.value) * other
+        return IntegerWidener.for_sum(self.value, other) * other

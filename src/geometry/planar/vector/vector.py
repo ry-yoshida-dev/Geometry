@@ -212,5 +212,7 @@ class Vector2D(Vector2DBase[NumericScalar]):
         from ..line import Line2D
 
         start_point = origin
-        end_point = Point2D(value=IntegerWidener.for_sum(origin.value) + self.value)
+        end_point = Point2D(
+            value=IntegerWidener.for_sum(origin.value, self.value) + self.value
+        )
         return Line2D.from_two_points(start_point=start_point, end_point=end_point)

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import cast
+
 import numpy as np
 import pytest
 
@@ -97,3 +99,12 @@ def test_widener_leaves_other_values_alone() -> None:
     assert IntegerWidener.for_product(single) is single
     assert IntegerWidener.for_sum(pixels) is pixels
     assert IntegerWidener.for_sum(7) == 7
+
+
+def test_floating_operand_decides_the_dtype() -> None:
+    pixels, shift = np.array([1, 200], np.uint8), np.array([0.5, 0.25], np.float32)
+    total = Point2D(pixels) + Point2D(shift)
+    np.testing.assert_array_equal(total, [1.5, 200.25])
+    assert total.dtype == np.float32
+    half = cast(float, np.float32(0.5))
+    assert (Point2D(pixels) * half).dtype == np.float32

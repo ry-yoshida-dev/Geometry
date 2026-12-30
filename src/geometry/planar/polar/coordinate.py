@@ -127,8 +127,8 @@ class PolarCoordinate:
             The polar coordinate.
         """
         # Small integers would give half-precision results.
-        u = u.astype(np.result_type(u, 1.0), copy=False)
-        v = v.astype(np.result_type(v, 1.0), copy=False)
+        u = u * 1.0
+        v = v * 1.0
         radius = np.hypot(u, v)
         angle_array = np.arctan2(v, u)
         angle = Angle(value=angle_array, unit=AngleUnit.RADIAN)

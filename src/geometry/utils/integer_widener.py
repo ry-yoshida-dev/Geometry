@@ -12,7 +12,7 @@ class IntegerWidener:
     """
 
     @staticmethod
-    def for_sum[ValueT](value: ValueT) -> ValueT:
+    def for_sum[ValueT](value: ValueT, other: object = 0) -> ValueT:
         """
         Prepare an operand of a sum, a difference or a scaling.
 
@@ -20,6 +20,9 @@ class IntegerWidener:
         ----------
         value : ValueT
             Any operand.
+        other : object, default 0
+            The other operand. With a floating-point NumPy operand the result cannot wrap around, and ``value`` is
+            returned as given to keep the dtype that NumPy chooses.
 
         Returns
         -------
@@ -27,6 +30,10 @@ class IntegerWidener:
             ``value`` itself, or a copy in a signed type of at least 32 bits (float64 for uint64). int32 and int64
             are kept, since coordinates do not come near their limits.
         """
+        if isinstance(other, (np.ndarray, np.generic)):
+            dtype = cast(NumericArray, other).dtype
+            if dtype.kind == "f":
+                return value
         return IntegerWidener._promoted(value, np.dtype(np.int32))
 
     @staticmethod

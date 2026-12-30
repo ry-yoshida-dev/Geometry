@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from typing import cast
+
 import numpy as np
 import pytest
+from array_type import NumericArray
 from units import Angle, AngleUnit
 
 from geometry.planar import PolarCoordinate
@@ -60,6 +63,13 @@ class TestPolarCoordinateConversion:
         np.testing.assert_allclose(
             polar.degree, [np.degrees(np.arctan2(4.0, 3.0)), -90.0, 180.0]
         )
+
+    def test_from_uv_with_one_number(self) -> None:
+        """Verify a number is paired with every value of the other coordinate."""
+        polar = PolarCoordinate.from_uv(
+            u=np.array([3.0, 0.0]), v=cast(NumericArray, 4.0)
+        )
+        np.testing.assert_allclose(polar.radius, [5.0, 4.0])
 
     def test_round_trip(self) -> None:
         generator = np.random.default_rng(0)
