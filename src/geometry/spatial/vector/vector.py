@@ -7,6 +7,7 @@ import numpy as np
 from array_type import NumericArray
 
 from ...array_types import NumericScalar
+from ...utils.integer_widener import IntegerWidener
 
 if TYPE_CHECKING:
     from .normalized_orthogonal_vectors import OrthonormalBasis
@@ -108,15 +109,18 @@ class Vector3D(Vector3DBase[NumericScalar]):
         Vector3D:
             The cross product of the two vectors.
         """
-        normal = np.cross(self.value, other_vector.value)
+        normal = np.cross(
+            IntegerWidener.for_product(self.value),
+            IntegerWidener.for_product(other_vector.value),
+        )
         return Vector3D(value=normal)
 
     def gram_schmidt(self, other_vector: Vector3D) -> OrthonormalBasis:
         """
         Perform Gram-Schmidt orthogonalization to create an orthonormal basis.
 
-        Given self (u) and other_vector (v), returns two orthonormal vectors (e2, e3)
-        such that (e1, e2, e3) form an orthonormal basis where e1 = u/||u||.
+        Given self (u) and other_vector (v), e1 = u/||u||, e2 is the normalized part of v
+        orthogonal to e1, and e3 = e1 x e2.
 
         Parameters
         ----------
@@ -125,8 +129,8 @@ class Vector3D(Vector3DBase[NumericScalar]):
 
         Returns
         -------
-        tuple[Vector3D, Vector3D]:
-            The orthonormal vectors (e2, e3).
+        OrthonormalBasis:
+            The basis (e1, e2, e3).
 
         Raises
         ------
@@ -164,8 +168,7 @@ class Vector3D(Vector3DBase[NumericScalar]):
         bool
             True if the cross product of the two vectors is close to zero.
         """
-        cross = np.cross(self.value, other_vector.value)
-        return np.allclose(cross, 0.0, atol=1e-4)
+        return np.allclose(self.cross(other_vector).value, 0.0, atol=1e-4)
 
     def is_orthogonal(self, other_vector: Vector3D) -> bool:
         """
@@ -181,7 +184,7 @@ class Vector3D(Vector3DBase[NumericScalar]):
         bool
             True if the dot product of the two vectors is close to zero.
         """
-        return bool(np.isclose(np.dot(self.value, other_vector.value), 0.0, atol=1e-4))
+        return bool(np.isclose(self @ other_vector, 0.0, atol=1e-4))
 
     @property
     def is_unit(self) -> bool:
@@ -196,7 +199,7 @@ class Vector3D(Vector3DBase[NumericScalar]):
         return bool(np.isclose(np.linalg.norm(self.value), 1.0, atol=1e-4))
 
     def __matmul__(self, other_vector: Vector3D) -> float:
-        return float(np.dot(self.value, other_vector.value))
+        return float(np.dot(IntegerWidener.for_product(self.value), other_vector.value))
 
     @classmethod
     def from_two_points(cls, start_point: Point3D, end_point: Point3D) -> Vector3D:
@@ -205,10 +208,10 @@ class Vector3D(Vector3DBase[NumericScalar]):
 
         Parameters
         ----------
-        point1: Point3D
-            The first point.
-        point2: Point3D
-            The second point.
+        start_point: Point3D
+            Tail of the vector.
+        end_point: Point3D
+            Tip of the vector.
 
         Returns
         -------

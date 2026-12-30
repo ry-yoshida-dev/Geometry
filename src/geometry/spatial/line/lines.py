@@ -6,6 +6,7 @@ from typing import cast, overload
 import numpy as np
 from array_type import NumericArray
 
+from ...utils.integer_widener import IntegerWidener
 from ..point import Points3D
 from ..vector import Vectors3D
 from .base import Line3DBase
@@ -60,8 +61,7 @@ class Lines3D(Line3DBase[NumericArray]):
         NumericArray
             The lengths, with shape (N,).
         """
-        d = self.value[:, 1, :] - self.value[:, 0, :]
-        return cast(NumericArray, np.linalg.norm(d, axis=1))
+        return cast(NumericArray, np.linalg.norm(self.vectors.value, axis=1))
 
     @property
     def center(self) -> Points3D:
@@ -85,7 +85,9 @@ class Lines3D(Line3DBase[NumericArray]):
         Vectors3D
             The vectors, with shape (N, 3).
         """
-        return Vectors3D(value=self.value[:, 1, :] - self.value[:, 0, :])
+        return Vectors3D(
+            value=IntegerWidener.for_sum(self.value[:, 1, :]) - self.value[:, 0, :]
+        )
 
     def __len__(self) -> int:
         return int(self.value.shape[0])

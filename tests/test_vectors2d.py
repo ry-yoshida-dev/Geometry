@@ -132,6 +132,14 @@ class TestVector2DPair:
         assert pair.is_parallel
         np.testing.assert_allclose(pair.angle.degree, 180.0)
 
+    @pytest.mark.parametrize("dtype", [np.float32, np.float64])
+    def test_small_angle(self, dtype: type[np.floating]) -> None:
+        pair = Vector2DPair(
+            vector1=Vector2D(value=np.array([1.0, 0.0], dtype)),
+            vector2=Vector2D(value=np.array([1.0, 1e-5], dtype)),
+        )
+        np.testing.assert_allclose(pair.angle.radian, 1e-5, rtol=1e-6)
+
     def test_angle_is_unsigned(self) -> None:
         counter_clockwise = Vector2DPair(
             vector1=Vector2D(value=np.array([1.0, 0.0])),
