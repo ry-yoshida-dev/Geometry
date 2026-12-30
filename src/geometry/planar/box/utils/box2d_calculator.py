@@ -282,17 +282,10 @@ class BboxCalculator:
             CIoU values of shape (N, M).
         """
         diou = BboxCalculator.compute_diou(boxes1=boxes1, boxes2=boxes2)
-        first = BboxCalculator._as_float64(boxes1)
-        second = BboxCalculator._as_float64(boxes2)
-
-        first_width = first[:, 2] - first[:, 0]
-        first_height = first[:, 3] - first[:, 1]
-        second_width = second[:, 2] - second[:, 0]
-        second_height = second[:, 3] - second[:, 1]
-
-        aspect_angle_difference: NDArray[np.float64] = np.arctan2(
-            second_width[None, :], second_height[None, :]
-        ) - np.arctan2(first_width[:, None], first_height[:, None])
+        aspect_angle_difference: NDArray[np.float64] = (
+            BboxCalculator._aspect_angles(boxes2)[None, :]
+            - BboxCalculator._aspect_angles(boxes1)[:, None]
+        )
         aspect_consistency = (4 / np.pi**2) * aspect_angle_difference**2
 
         with np.errstate(divide="ignore", invalid="ignore"):
@@ -302,6 +295,26 @@ class BboxCalculator:
             )
 
         return diou - trade_off * aspect_consistency
+
+    @staticmethod
+    def _aspect_angles(boxes: NumericArray) -> NDArray[np.float64]:
+        """
+        Arctangent of width / height of xyxy boxes, 0 for boxes of zero size.
+
+        Parameters
+        ----------
+        boxes : NumericArray
+            Array of bounding boxes with shape (N, 4) in xyxy format.
+
+        Returns
+        -------
+        NDArray[np.float64]
+            Angles in [-pi / 2, pi / 2] radians with shape (N,).
+        """
+        float_boxes = BboxCalculator._as_float64(boxes)
+        width = float_boxes[:, 2] - float_boxes[:, 0]
+        height = float_boxes[:, 3] - float_boxes[:, 1]
+        return np.arctan2(np.where(height < 0, -width, width), np.abs(height))
 
     @staticmethod
     def compute_giou(

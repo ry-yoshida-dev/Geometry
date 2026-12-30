@@ -114,3 +114,14 @@ def test_centers_of_small_integers_do_not_wrap_around(
 ) -> None:
     centers = BboxCalculator.get_box_centers(np.array([box], np.uint8), box_format)
     np.testing.assert_array_equal(centers, [[225.0, 140.0]])
+
+
+def test_ciou_uses_the_ratio_of_sides_of_reversed_boxes() -> None:
+    """Swapping both corners of a box keeps width / height, so the aspect term stays zero."""
+    box = np.array([[0.0, 0.0, 10.0, 20.0]])
+    reversed_box = np.array([[10.0, 20.0, 0.0, 0.0]])
+    np.testing.assert_allclose(
+        BboxCalculator.compute_ciou(box, reversed_box),
+        BboxCalculator.compute_diou(box, reversed_box),
+        atol=1e-15,
+    )
