@@ -96,12 +96,16 @@ class Vectors3D:
         """
         if up_index not in [0, 1, 2]:
             raise ValueError(f"Invalid up index: {up_index}")
-        unit_vectors = self.unit_vectors
-        # The arccosine of the up component loses small angles, whose cosine rounds to one.
-        azimuthal_angles = np.arctan2(
-            np.linalg.norm(np.delete(unit_vectors, up_index, axis=1), axis=1),
-            unit_vectors[:, up_index],
+        # Multiplying by 1.0 keeps small integers from giving half-precision results.
+        up, first, second = (
+            self.value[:, index] * 1.0
+            for index in (up_index, up_index - 1, up_index - 2)
         )
+        across = np.hypot(first, second)
+        if np.any((across == 0) & (up == 0)):
+            raise ValueError("Cannot compute a unit vector from a zero-length vector.")
+        # The arccosine of the normalized up component loses small angles, whose cosine rounds to one.
+        azimuthal_angles = np.arctan2(across, up)
         return Angle(value=azimuthal_angles, unit=AngleUnit.RADIAN)
 
     def to_polar_angles(self, forward_index: int, right_index: int) -> Angle:

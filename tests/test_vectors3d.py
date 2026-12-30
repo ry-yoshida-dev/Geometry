@@ -196,6 +196,19 @@ class TestVectors3D:
             vectors.to_azimuthal_angles(up_index=2).radian, 1e-5, rtol=1e-6
         )
 
+    @pytest.mark.parametrize("up_index", [0, 1, 2])
+    def test_azimuthal_angles_of_far_and_near_vectors(self, up_index: int) -> None:
+        """Verify an infinite component and lengths whose squares leave the range of floats."""
+        value = np.zeros((3, 3))
+        value[:, up_index] = [1.0, 1e-200, 1e200]
+        value[:, up_index - 1] = [np.inf, 1e-200, 1e200]
+        angles = Vectors3D(value=value).to_azimuthal_angles(up_index=up_index)
+        np.testing.assert_allclose(angles.degree, [90.0, 45.0, 45.0])
+
+    def test_azimuthal_angle_of_zero_vector_raises(self) -> None:
+        with pytest.raises(ValueError, match="zero-length"):
+            _ = Vectors3D(value=np.zeros((1, 3))).to_azimuthal_angles(up_index=2)
+
     def test_polar_angles(self, vectors: Vectors3D) -> None:
         angles = vectors.to_polar_angles(forward_index=0, right_index=1)
         np.testing.assert_allclose(angles.degree, [0.0, 90.0, 0.0, 45.0])
