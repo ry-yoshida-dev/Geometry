@@ -82,6 +82,12 @@ class TestPoints2DGeometry:
     def test_center(self, unit_square: Points2D) -> None:
         np.testing.assert_allclose(unit_square.center.value, [0.5, 0.5])
 
+    def test_center_of_many_float32_points(self) -> None:
+        value = np.full((1_000_000, 2), 4000.3, dtype=np.float32)
+        center = Points2D(value=value).center.value
+        assert center.dtype == np.float32
+        np.testing.assert_array_equal(center, value[0])
+
     def test_distance_matrix(self, unit_square: Points2D) -> None:
         distances = unit_square.distance_matrix
         assert distances.shape == (4, 4)

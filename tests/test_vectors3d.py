@@ -213,6 +213,26 @@ class TestVectors3D:
         angles = vectors.to_polar_angles(forward_index=0, right_index=1)
         np.testing.assert_allclose(angles.degree, [0.0, 90.0, 0.0, 45.0])
 
+    @pytest.mark.parametrize("dtype", [np.float32, np.float64])
+    def test_polar_angles_of_far_and_near_vectors(
+        self, dtype: type[np.floating]
+    ) -> None:
+        """Verify an infinite component and lengths whose squares leave the range of floats."""
+        limits = np.finfo(dtype)
+        rows = [[1.0, np.inf, 0.0]] + [
+            [length, length, 0.0] for length in (float(limits.tiny), limits.max / 4)
+        ]
+        angles = Vectors3D(value=np.array(rows, dtype)).to_polar_angles(
+            forward_index=0, right_index=1
+        )
+        np.testing.assert_allclose(angles.degree, [90.0, 45.0, 45.0], rtol=1e-6)
+
+    def test_polar_angle_of_zero_vector_raises(self) -> None:
+        with pytest.raises(ValueError, match="zero-length"):
+            _ = Vectors3D(value=np.zeros((1, 3))).to_polar_angles(
+                forward_index=0, right_index=1
+            )
+
     @pytest.mark.parametrize("up_index", [-1, 3])
     def test_invalid_up_index_raises(self, vectors: Vectors3D, up_index: int) -> None:
         with pytest.raises(ValueError):

@@ -103,7 +103,9 @@ class Points2D(Point2DBase[NumericArray, Polygon]):
         Point2D
             Mean (x, y) as a single point.
         """
-        return Point2D(value=np.mean(self.value, axis=0))
+        # Summing many float32 rows in their own dtype would be off by whole pixels.
+        mean = np.mean(self.value, axis=0, dtype=np.result_type(self.value, np.float64))
+        return Point2D(value=mean.astype(np.result_type(self.value, 1.0), copy=False))
 
     def __repr__(self) -> str:
         return f"Points2D(n={len(self)}, shape={self.value.shape})"
