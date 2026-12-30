@@ -82,7 +82,7 @@ class Vectors3D:
 
     def to_azimuthal_angles(self, up_index: int) -> Angle:
         """
-        Convert the points to azimuthal angles.
+        Measure the angle between each vector and the up axis.
 
         Parameters
         ----------
@@ -92,18 +92,21 @@ class Vectors3D:
         Returns
         -------
         Angle:
-            The azimuthal angles.
+            The angles in [0, pi] radians: 0 along the up axis, pi / 2 across it.
         """
         if up_index not in [0, 1, 2]:
             raise ValueError(f"Invalid up index: {up_index}")
-        azimuthal_angles = np.arccos(
-            np.clip(self.unit_vectors[..., up_index], -1, 1)
-        ).flatten()
+        unit_vectors = self.unit_vectors
+        # The arccosine of the up component loses small angles, whose cosine rounds to one.
+        azimuthal_angles = np.arctan2(
+            np.linalg.norm(np.delete(unit_vectors, up_index, axis=1), axis=1),
+            unit_vectors[:, up_index],
+        )
         return Angle(value=azimuthal_angles, unit=AngleUnit.RADIAN)
 
     def to_polar_angles(self, forward_index: int, right_index: int) -> Angle:
         """
-        Convert the points to polar angles.
+        Measure the heading of each vector in the plane of the forward and right axes.
 
         Parameters
         ----------
@@ -115,7 +118,7 @@ class Vectors3D:
         Returns
         -------
         Angle:
-            The polar angles.
+            The angles in [-pi, pi] radians: 0 along the forward axis, pi / 2 along the right axis.
         """
         if forward_index not in [0, 1, 2]:
             raise ValueError(f"Invalid forward index: {forward_index}")

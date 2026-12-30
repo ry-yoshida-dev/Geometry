@@ -246,3 +246,9 @@ def test_numpy_batch_is_typed_as_numpy() -> None:
 def test_import_does_not_load_torch() -> None:
     code = "import sys, geometry; sys.exit('torch' in sys.modules)"
     subprocess.run([sys.executable, "-c", code], check=True, env={"PYTHONPATH": "src"})
+
+
+def test_iou_of_several_images_raises() -> None:
+    boxes = Boxes2D(np.tile(XYXY_BOXES[0], (2, 5, 1)), Box2DFormat.XYXY)
+    with pytest.raises(ValueError, match="iou requires boxes of shape"):
+        boxes.iou(boxes)

@@ -189,6 +189,13 @@ class TestVectors3D:
         angles = vectors.to_azimuthal_angles(up_index=2)
         np.testing.assert_allclose(angles.degree, [90.0, 90.0, 0.0, 90.0])
 
+    @pytest.mark.parametrize("dtype", [np.float32, np.float64])
+    def test_azimuthal_angles_near_the_axis(self, dtype: type[np.floating]) -> None:
+        vectors = Vectors3D(value=np.array([[0.0, 1e-5, 1.0]], dtype))
+        np.testing.assert_allclose(
+            vectors.to_azimuthal_angles(up_index=2).radian, 1e-5, rtol=1e-6
+        )
+
     def test_polar_angles(self, vectors: Vectors3D) -> None:
         angles = vectors.to_polar_angles(forward_index=0, right_index=1)
         np.testing.assert_allclose(angles.degree, [0.0, 90.0, 0.0, 45.0])

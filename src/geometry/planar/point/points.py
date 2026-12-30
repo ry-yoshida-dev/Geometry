@@ -47,8 +47,6 @@ class Points2D(Point2DBase[NumericArray, Polygon]):
 
         Raises
         ------
-        TypeError
-            If the storage is not a NumPy ndarray.
         ValueError
             If the array is not two-dimensional with two columns.
         """
@@ -86,7 +84,7 @@ class Points2D(Point2DBase[NumericArray, Polygon]):
     @property
     def area(self) -> NumericScalar:
         """
-        Area of the polygon returned by shapely (Shapely's signed area).
+        Area of the polygon returned by shapely (never negative).
 
         Returns
         -------
@@ -159,20 +157,28 @@ class Points2D(Point2DBase[NumericArray, Polygon]):
         """
         Append one (x, y) row in place.
 
+        The dtype of ``value`` is kept, unless it is an integer dtype that cannot hold the coordinate exactly;
+        ``value`` is then promoted instead of truncating the coordinate.
+
         Parameters
         ----------
         coord : NumericArray | tuple[float, float]
-            Length-2 coordinate in the same dtype as value.
+            Length-2 coordinate.
 
         Raises
         ------
         ValueError
             If coord does not resolve to shape (2,).
         """
-        coord = np.asarray(coord, dtype=self.value.dtype)
-        if coord.shape != (2,):
+        row: NumericArray = np.asarray(coord)
+        if row.shape != (2,):
             raise ValueError("A coordinate must be a length-2 array or tuple.")
-        self.value = np.vstack([self.value, coord])
+        dtype = self.value.dtype
+        with np.errstate(invalid="ignore"):
+            is_exact = np.array_equal(row.astype(dtype), row)
+        if dtype.kind in "iu" and not is_exact:
+            dtype = np.result_type(dtype, row.dtype)
+        self.value = np.vstack([self.value, row.astype(dtype)])
 
     def delete(self, index: int) -> None:
         """

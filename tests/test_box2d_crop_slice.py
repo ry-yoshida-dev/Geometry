@@ -80,3 +80,10 @@ class TestBoxes2DCropSlice:
         )
         with pytest.raises(ValueError, match=r"rows \[1, 2\]"):
             _ = boxes.crop_slice
+
+
+@pytest.mark.parametrize("edge", [np.nan, np.inf])
+def test_non_finite_edges_raise(edge: float) -> None:
+    value = np.array([[0.0, 0.0, 5.0, 5.0], [0.0, 1.0, edge, 5.0]])
+    with pytest.raises(ValueError, match=r"finite edges, but rows \[1\]"):
+        _ = Boxes2D(value, Box2DFormat.XYXY).crop_slice

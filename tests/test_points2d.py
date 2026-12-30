@@ -131,6 +131,13 @@ class TestPoints2DCollection:
         assert len(unit_square) == 4
         assert (0.0, 0.0) not in unit_square
 
+    def test_append_does_not_truncate_into_integers(self) -> None:
+        points = Points2D(np.array([[0, 0], [1, 1]]))
+        points.append((2.0, 3.0))
+        assert points.value.dtype.kind == "i"
+        points.append((2.7, 3.9))
+        np.testing.assert_array_equal(points.value[-2:], [[2.0, 3.0], [2.7, 3.9]])
+
     def test_append_invalid_shape_raises(self, unit_square: Points2D) -> None:
         with pytest.raises(ValueError):
             unit_square.append(np.array([1.0, 2.0, 3.0]))
