@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-30
+
 ### Fixed
 
 - Integer coordinates no longer wrap around: edges and areas of `Boxes2D`, `BboxCalculator.get_box_centers`, sums, differences and lengths of points and lines, dot and cross products of vectors, and `PolarCoordinate.from_uv` gave wrong numbers when a result did not fit the dtype. Such results now have a wider dtype.
