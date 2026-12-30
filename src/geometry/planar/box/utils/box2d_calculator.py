@@ -1,8 +1,11 @@
+from typing import cast
+
 import numpy as np
 from array_type import FloatArray, NumericArray
 from numpy.typing import NDArray
 
 from ..format import Box2DFormat
+from .box2d_converter import Box2dConverter
 
 
 class BboxCalculator:
@@ -287,9 +290,9 @@ class BboxCalculator:
         second_width = second[:, 2] - second[:, 0]
         second_height = second[:, 3] - second[:, 1]
 
-        aspect_angle_difference: NDArray[np.float64] = np.arctan(
-            second_width[None, :] / second_height[None, :]
-        ) - np.arctan(first_width[:, None] / first_height[:, None])
+        aspect_angle_difference: NDArray[np.float64] = np.arctan2(
+            second_width[None, :], second_height[None, :]
+        ) - np.arctan2(first_width[:, None], first_height[:, None])
         aspect_consistency = (4 / np.pi**2) * aspect_angle_difference**2
 
         with np.errstate(divide="ignore", invalid="ignore"):
@@ -324,7 +327,9 @@ class BboxCalculator:
             BboxCalculator.compute_intersection_area(boxes1, boxes2)
         )
         union = first_area[:, None] + second_area - intersection
-        iou: NDArray[np.float64] = intersection / np.maximum(union, 1e-7)
+        iou: NDArray[np.float64] = intersection / np.maximum(
+            union, np.finfo(np.float64).eps
+        )
 
         first = BboxCalculator._as_float64(boxes1)
         second = BboxCalculator._as_float64(boxes2)
@@ -334,41 +339,8 @@ class BboxCalculator:
         enclosing_y2: NDArray[np.float64] = np.maximum(first[:, None, 3], second[:, 3])
         enclosing_area = (enclosing_x2 - enclosing_x1) * (enclosing_y2 - enclosing_y1)
 
-        return iou - (enclosing_area - union) / np.maximum(enclosing_area, 1e-7)
-
-    @staticmethod
-    def _apply_buffer(
-        boxes: NumericArray,
-        buffer: float,
-    ) -> NDArray[np.float64]:
-        """
-        Expand every box edge outward by a fraction of its width or height.
-
-        Parameters
-        ----------
-        boxes : NumericArray
-            Array of bounding boxes with shape (N, 4) in xyxy format.
-        buffer : float
-            Fraction of the width (height) added to each horizontal (vertical) edge.
-
-        Returns
-        -------
-        NDArray[np.float64]
-            Buffered bounding boxes of shape (N, 4).
-        """
-        float_boxes = BboxCalculator._as_float64(boxes)
-        width = float_boxes[:, 2] - float_boxes[:, 0]
-        height = float_boxes[:, 3] - float_boxes[:, 1]
-        horizontal_margin = buffer * width
-        vertical_margin = buffer * height
-        return np.stack(
-            [
-                float_boxes[:, 0] - horizontal_margin,
-                float_boxes[:, 1] - vertical_margin,
-                float_boxes[:, 2] + horizontal_margin,
-                float_boxes[:, 3] + vertical_margin,
-            ],
-            axis=-1,
+        return iou - (enclosing_area - union) / np.maximum(
+            enclosing_area, np.finfo(np.float64).eps
         )
 
     @staticmethod
@@ -397,8 +369,12 @@ class BboxCalculator:
         FloatArray
             Buffered IoU values of shape (N, M).
         """
-        buffered_boxes1 = BboxCalculator._apply_buffer(boxes1, buffer)
-        buffered_boxes2 = BboxCalculator._apply_buffer(boxes2, buffer)
+        buffered_boxes1 = BboxCalculator._expand(
+            BboxCalculator._as_float64(boxes1), buffer
+        )
+        buffered_boxes2 = BboxCalculator._expand(
+            BboxCalculator._as_float64(boxes2), buffer
+        )
 
         if is_BGIoU_enabled:
             return BboxCalculator.compute_giou(buffered_boxes1, buffered_boxes2)
@@ -439,10 +415,8 @@ class BboxCalculator:
         second = BboxCalculator._as_float64(boxes2)[None, :, :]
         uncertainty = 1 - BboxCalculator._as_float64(confidences1)[:, None]
 
-        first_expanded = BboxCalculator._expand_by_uncertainty(first, uncertainty * k1)
-        second_expanded = BboxCalculator._expand_by_uncertainty(
-            second, uncertainty * k2
-        )
+        first_expanded = BboxCalculator._expand(first, uncertainty * k1)
+        second_expanded = BboxCalculator._expand(second, uncertainty * k2)
 
         intersection_width: NDArray[np.float64] = np.clip(
             np.minimum(first_expanded[..., 2], second_expanded[..., 2])
@@ -462,12 +436,12 @@ class BboxCalculator:
         second_area = BboxCalculator._clipped_area(second_expanded)
         union_area = first_area + second_area - intersection_area
 
-        return intersection_area / union_area
+        return intersection_area / np.maximum(union_area, np.finfo(np.float64).eps)
 
     @staticmethod
-    def _expand_by_uncertainty(
+    def _expand(
         boxes: NDArray[np.float64],
-        scale: NDArray[np.float64],
+        scale: NDArray[np.float64] | float,
     ) -> NDArray[np.float64]:
         """
         Expand xyxy boxes by scale times their width and height on every side.
@@ -476,7 +450,7 @@ class BboxCalculator:
         ----------
         boxes : NDArray[np.float64]
             Boxes of shape (..., 4) in xyxy format.
-        scale : NDArray[np.float64]
+        scale : NDArray[np.float64] | float
             Expansion factor broadcastable to the leading shape of boxes.
 
         Returns
@@ -541,10 +515,14 @@ class BboxCalculator:
             If an invalid box format is provided.
         """
         match box_format:
-            case Box2DFormat.XYXY | Box2DFormat.TLBR:
-                return (boxes[:, :2] + boxes[:, 2:]) / 2
-            case Box2DFormat.XYWH | Box2DFormat.TLWH:
-                return boxes[:, :2] + boxes[:, 2:] / 2
+            case (
+                Box2DFormat.XYXY
+                | Box2DFormat.TLBR
+                | Box2DFormat.XYWH
+                | Box2DFormat.TLWH
+            ):
+                # Integer arrays do not satisfy BoxArray statically, and centers promotes them.
+                return Box2dConverter.centers(cast(FloatArray, boxes), box_format)
             case (
                 Box2DFormat.UVWH
                 | Box2DFormat.CXCYWH
