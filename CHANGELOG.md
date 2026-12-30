@@ -9,7 +9,7 @@
 - `BboxCalculator.compute_giou` of boxes with areas below 1e-7, such as small boxes in normalized coordinates.
 - `BboxCalculator.compute_ciou` and `compute_soft_biou` give 0 instead of NaN for two boxes of zero size at the same place.
 - `Points2D.append` truncated fractional coordinates when the points were integers.
-- `Boxes2D.crop_slice` raises `ValueError` for NaN or infinite edges instead of cropping another region, and `Boxes2D.iou` for batches with more axes than (N, 4), whose result was meaningless.
+- `Boxes2D.crop_slice` raises `ValueError` for NaN edges instead of cropping another region, and takes an infinite right or bottom edge as the end of the image on every processor. `Boxes2D.iou` raises `ValueError` for batches with more axes than (N, 4), whose result was meaningless.
 
 ## [0.5.0] - 2026-12-28
 
