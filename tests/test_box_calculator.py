@@ -7,7 +7,7 @@ from collections.abc import Callable
 import numpy as np
 import pytest
 from array_type import Float64Array, FloatArray, NumericArray
-from shapely.geometry import box as rectangle
+from shapely.geometry import Polygon
 
 from geometry.planar import BboxCalculator, Box2DFormat
 
@@ -19,21 +19,26 @@ def random_boxes(count: int, seed: int) -> Float64Array:
     return np.hstack([corners, corners + sizes])
 
 
+def rectangle(box: Float64Array) -> Polygon:
+    left, top, right, bottom = box.tolist()
+    return Polygon([(left, top), (right, top), (right, bottom), (left, bottom)])
+
+
 def iou(first: Float64Array, second: Float64Array) -> float:
-    one, other = rectangle(*first), rectangle(*second)
-    return float(one.intersection(other).area / one.union(other).area)
+    one, other = rectangle(first), rectangle(second)
+    return float((one & other).area / (one | other).area)
 
 
 def giou(first: Float64Array, second: Float64Array) -> float:
-    one, other = rectangle(*first), rectangle(*second)
-    union = one.union(other)
-    enclosing = rectangle(*union.bounds).area
+    one, other = rectangle(first), rectangle(second)
+    union = one | other
+    enclosing = union.envelope.area
     return iou(first, second) - (enclosing - union.area) / enclosing
 
 
 def diou(first: Float64Array, second: Float64Array) -> float:
-    one, other = rectangle(*first), rectangle(*second)
-    left, top, right, bottom = one.union(other).bounds
+    one, other = rectangle(first), rectangle(second)
+    left, top, right, bottom = (one | other).bounds
     squared_diagonal = (right - left) ** 2 + (bottom - top) ** 2
     distance = one.centroid.distance(other.centroid)
     return iou(first, second) - distance**2 / squared_diagonal
