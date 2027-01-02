@@ -5,6 +5,7 @@ from dataclasses import dataclass
 import numpy as np
 from units import Angle, AngleUnit
 
+from ...utils.integer_widener import IntegerWidener
 from .vector import Vector2D
 
 
@@ -53,12 +54,17 @@ class Vector2DPair:
 
         Returns
         -------
-        Angle: The angle between the two vectors.
+        Angle: The unsigned angle between the two vectors, from 0 to pi radians, with shape (1,).
+
+        Raises
+        ------
+        ValueError: If a vector has zero length.
         """
-        u1 = self.vector1.unit_vector
-        u2 = self.vector2.unit_vector
-        cos_theta = np.clip(np.dot(u1, u2), -1.0, 1.0)
-        theta = np.arccos(cos_theta)
+        directions = Vector2DPair(
+            Vector2D(self.vector1.unit_vector), Vector2D(self.vector2.unit_vector)
+        )
+        # The arccosine of the dot product loses small angles, whose cosine rounds to one.
+        theta = np.arctan2(abs(directions.cross_product), directions.dot_product)
         return Angle(value=np.array([theta]), unit=AngleUnit.RADIAN)
 
     @property
@@ -70,7 +76,9 @@ class Vector2DPair:
         -------
         float: The dot product of the two vectors.
         """
-        return float(np.dot(self.vector1.value, self.vector2.value))
+        return float(
+            np.dot(IntegerWidener.for_product(self.vector1.value), self.vector2.value)
+        )
 
     @property
     def cross_product(self) -> float:

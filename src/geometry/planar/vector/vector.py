@@ -14,6 +14,7 @@ import numpy as np
 from array_type import NumericArray
 
 from ...array_types import NumericScalar
+from ...utils.integer_widener import IntegerWidener
 from ..point import Point2D
 from .base import Vector2DBase
 
@@ -34,12 +35,10 @@ class Vector2D(Vector2DBase[NumericScalar]):
 
     def __post_init__(self) -> None:
         """
-        Validate type and shape of the storage array.
+        Validate the shape of the storage array.
 
         Raises
         ------
-        TypeError
-            If the storage is not a NumPy ndarray.
         ValueError
             If the storage does not have shape (2,).
         """
@@ -125,7 +124,13 @@ class Vector2D(Vector2DBase[NumericScalar]):
         bool
             True if |dot(self, other)| <= atol in the sense of np.isclose.
         """
-        return bool(np.isclose(np.dot(self.value, other_vector.value), 0.0, atol=atol))
+        return bool(
+            np.isclose(
+                np.dot(IntegerWidener.for_product(self.value), other_vector.value),
+                0.0,
+                atol=atol,
+            )
+        )
 
     def cross(self, other_vector: Vector2D) -> float:
         """
@@ -141,10 +146,9 @@ class Vector2D(Vector2DBase[NumericScalar]):
         float
             self.x * other.y - self.y * other.x.
         """
-        return float(
-            self.value[0] * other_vector.value[1]
-            - self.value[1] * other_vector.value[0]
-        )
+        first = IntegerWidener.for_product(self.value)
+        second = IntegerWidener.for_product(other_vector.value)
+        return float(first[0] * second[1] - first[1] * second[0])
 
     def is_parallel(
         self,
@@ -208,5 +212,7 @@ class Vector2D(Vector2DBase[NumericScalar]):
         from ..line import Line2D
 
         start_point = origin
-        end_point = Point2D(value=origin.value + self.value)
+        end_point = Point2D(
+            value=IntegerWidener.for_sum(origin.value, self.value) + self.value
+        )
         return Line2D.from_two_points(start_point=start_point, end_point=end_point)

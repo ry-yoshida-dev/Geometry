@@ -36,12 +36,10 @@ class Line2D(Line2DBase[float, LineString]):
 
     def __post_init__(self) -> None:
         """
-        Validate type and shape of the storage array after initialization.
+        Validate the shape of the storage array after initialization.
 
         Raises
         ------
-        TypeError
-            If the storage is not a NumPy ndarray.
         ValueError
             If the storage does not have shape (2, 2).
         """
@@ -82,7 +80,7 @@ class Line2D(Line2DBase[float, LineString]):
         float
             Length in the same units as coordinates (pixels).
         """
-        return float(np.linalg.norm(self.end.value - self.start.value))
+        return self.vector2d.norm
 
     @property
     def shapely(self) -> LineString:

@@ -5,6 +5,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cached_property
 
+from ....utils.integer_widener import IntegerWidener
 from ..format import Box2DFormat
 from .box_array import BoxArray
 from .box_mask import BoxMask
@@ -126,11 +127,11 @@ class BoxGeometry[CoordinateT: Coordinate]:
         first, _, third, fourth = self.columns
         match self.box_format:
             case Box2DFormat.XYXY:
-                return third - first
+                return IntegerWidener.for_sum(third) - first
             case Box2DFormat.UVAH:
-                return third * fourth
+                return IntegerWidener.for_product(third) * fourth
             case Box2DFormat.UVSR:
-                return self.square_root(third * fourth)
+                return self.square_root(IntegerWidener.for_product(third) * fourth)
             case _:
                 return third
 
@@ -147,7 +148,7 @@ class BoxGeometry[CoordinateT: Coordinate]:
         _, second, third, fourth = self.columns
         match self.box_format:
             case Box2DFormat.XYXY:
-                return fourth - second
+                return IntegerWidener.for_sum(fourth) - second
             case Box2DFormat.UVSR:
                 return self.square_root(third / fourth)
             case _:
@@ -207,7 +208,7 @@ class BoxGeometry[CoordinateT: Coordinate]:
             case Box2DFormat.XYXY:
                 return self.columns[2]
             case Box2DFormat.XYWH:
-                return self.columns[0] + self.width
+                return IntegerWidener.for_sum(self.columns[0]) + self.width
             case _:
                 return self.columns[0] + self._half_width
 
@@ -225,7 +226,7 @@ class BoxGeometry[CoordinateT: Coordinate]:
             case Box2DFormat.XYXY:
                 return self.columns[3]
             case Box2DFormat.XYWH:
-                return self.columns[1] + self.height
+                return IntegerWidener.for_sum(self.columns[1]) + self.height
             case _:
                 return self.columns[1] + self._half_height
 
@@ -279,7 +280,7 @@ class BoxGeometry[CoordinateT: Coordinate]:
             case Box2DFormat.UVSR:
                 return self.columns[2]
             case _:
-                return self.width * self.height
+                return IntegerWidener.for_product(self.width) * self.height
 
     @property
     def aspect_ratio(self) -> CoordinateT:

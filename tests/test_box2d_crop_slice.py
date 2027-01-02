@@ -80,3 +80,30 @@ class TestBoxes2DCropSlice:
         )
         with pytest.raises(ValueError, match=r"rows \[1, 2\]"):
             _ = boxes.crop_slice
+
+
+def test_nan_edges_raise() -> None:
+    value = np.array([[0.0, 0.0, 5.0, 5.0], [0.0, 1.0, np.nan, 5.0]])
+    with pytest.raises(ValueError, match=r"rows \[1\] have NaN"):
+        _ = Boxes2D(value, Box2DFormat.XYXY).crop_slice
+
+
+@pytest.mark.parametrize("edge", [np.inf, 1e30])
+@pytest.mark.parametrize("dtype", [np.float32, np.float64])
+def test_far_edges_reach_the_end_of_the_image(
+    edge: float, dtype: type[np.floating]
+) -> None:
+    boxes = Boxes2D(np.array([[2.0, 1.0, edge, edge]], dtype), Box2DFormat.XYXY)
+    assert np.zeros((10, 20))[boxes.crop_slice[0]].shape == (9, 18)
+
+
+def test_infinite_left_edge_raises() -> None:
+    boxes = Boxes2D(np.array([[-np.inf, 0.0, 5.0, 5.0]]), Box2DFormat.XYXY)
+    with pytest.raises(ValueError, match="non-negative"):
+        _ = boxes.crop_slice
+
+
+@pytest.mark.filterwarnings("error")
+def test_half_precision_edges() -> None:
+    boxes = Boxes2D(np.array([[2.0, 1.0, 5.0, np.inf]], np.float16), Box2DFormat.XYXY)
+    assert np.zeros((10, 20))[boxes.crop_slice[0]].shape == (9, 3)

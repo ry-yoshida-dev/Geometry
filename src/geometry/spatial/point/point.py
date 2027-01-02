@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, cast
 from array_type import NumericArray
 
 from ...array_types import NumericScalar
+from ...utils.integer_widener import IntegerWidener
 from .base import Point3DBase
 
 if TYPE_CHECKING:
@@ -97,7 +98,9 @@ class Point3D(Point3DBase[NumericScalar]):
         return [self.x, self.y, self.z]
 
     def __add__(self, other: Point3D) -> Point3D:
-        return Point3D(value=self.value + other.value)
+        return Point3D(
+            value=IntegerWidener.for_sum(self.value, other.value) + other.value
+        )
 
     def __sub__(self, other: Point3D) -> Vector3D:
         """
@@ -110,5 +113,5 @@ class Point3D(Point3DBase[NumericScalar]):
         """
         from ..vector import Vector3D
 
-        subtraction = self.value - other.value
+        subtraction = IntegerWidener.for_sum(self.value, other.value) - other.value
         return Vector3D(value=subtraction)

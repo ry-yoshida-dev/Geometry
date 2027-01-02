@@ -82,7 +82,7 @@ class Vectors3D:
 
     def to_azimuthal_angles(self, up_index: int) -> Angle:
         """
-        Convert the points to azimuthal angles.
+        Measure the angle between each vector and the up axis.
 
         Parameters
         ----------
@@ -92,18 +92,25 @@ class Vectors3D:
         Returns
         -------
         Angle:
-            The azimuthal angles.
+            The angles in [0, pi] radians: 0 along the up axis, pi / 2 across it.
         """
         if up_index not in [0, 1, 2]:
             raise ValueError(f"Invalid up index: {up_index}")
-        azimuthal_angles = np.arccos(
-            np.clip(self.unit_vectors[..., up_index], -1, 1)
-        ).flatten()
+        # Multiplying by 1.0 keeps small integers from giving half-precision results.
+        up, first, second = (
+            self.value[:, index] * 1.0
+            for index in (up_index, up_index - 1, up_index - 2)
+        )
+        across = np.hypot(first, second)
+        if np.any((across == 0) & (up == 0)):
+            raise ValueError("Cannot compute a unit vector from a zero-length vector.")
+        # The arccosine of the normalized up component loses small angles, whose cosine rounds to one.
+        azimuthal_angles = np.arctan2(across, up)
         return Angle(value=azimuthal_angles, unit=AngleUnit.RADIAN)
 
     def to_polar_angles(self, forward_index: int, right_index: int) -> Angle:
         """
-        Convert the points to polar angles.
+        Measure the heading of each vector in the plane of the forward and right axes.
 
         Parameters
         ----------
@@ -115,7 +122,7 @@ class Vectors3D:
         Returns
         -------
         Angle:
-            The polar angles.
+            The angles in [-pi, pi] radians: 0 along the forward axis, pi / 2 along the right axis.
         """
         if forward_index not in [0, 1, 2]:
             raise ValueError(f"Invalid forward index: {forward_index}")
@@ -123,10 +130,12 @@ class Vectors3D:
             raise ValueError(f"Invalid right index: {right_index}")
         if forward_index == right_index:
             raise ValueError("Forward index and right index must be different")
-        unit_vectors = self.unit_vectors
+        if not np.all(np.any(self.value, axis=1)):
+            raise ValueError("Cannot compute a unit vector from a zero-length vector.")
+        # Multiplying by 1.0 keeps small integers from giving half-precision results.
         polar_angles = np.arctan2(
-            unit_vectors[..., right_index], unit_vectors[..., forward_index]
-        ).flatten()
+            self.value[:, right_index] * 1.0, self.value[:, forward_index] * 1.0
+        )
         return Angle(value=polar_angles, unit=AngleUnit.RADIAN)
 
     def __len__(self) -> int:

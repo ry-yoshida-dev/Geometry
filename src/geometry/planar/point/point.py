@@ -15,6 +15,7 @@ from array_type import NumericArray
 from shapely.geometry import Point as ShapelyPoint
 
 from ...array_types import NumericScalar
+from ...utils.integer_widener import IntegerWidener
 from .base import Point2DBase
 
 if TYPE_CHECKING:
@@ -37,12 +38,10 @@ class Point2D(Point2DBase[NumericScalar, ShapelyPoint]):
 
     def __post_init__(self) -> None:
         """
-        Validate type and shape of the storage array after initialization.
+        Validate the shape of the storage array after initialization.
 
         Raises
         ------
-        TypeError
-            If the storage is not a NumPy ndarray.
         ValueError
             If the storage does not have shape (2,).
         """
@@ -140,7 +139,7 @@ class Point2D(Point2DBase[NumericScalar, ShapelyPoint]):
         NumericArray
             Shape (2,); sum of the two value arrays.
         """
-        return self.value + other.value
+        return IntegerWidener.for_sum(self.value, other.value) + other.value
 
     def __sub__(self, other: Point2D) -> Vector2D:
         """
@@ -158,7 +157,9 @@ class Point2D(Point2DBase[NumericScalar, ShapelyPoint]):
         """
         from ..vector import Vector2D
 
-        return Vector2D(value=self.value - other.value)
+        return Vector2D(
+            value=IntegerWidener.for_sum(self.value, other.value) - other.value
+        )
 
     def __mul__(self, other: float) -> NumericArray:
         """
@@ -174,4 +175,4 @@ class Point2D(Point2DBase[NumericScalar, ShapelyPoint]):
         NumericArray
             Shape (2,); scaled coordinates.
         """
-        return self.value * other
+        return IntegerWidener.for_sum(self.value, other) * other

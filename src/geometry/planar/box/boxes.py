@@ -27,6 +27,9 @@ from .utils import (
 # inference makes it invariant because of the dataclass's synthesized ``__replace__``.
 ArrayT = TypeVar("ArrayT", bound=BoxArray, covariant=True)
 
+_FARTHEST_EDGE = 2.0**62
+"""Pixel coordinate beyond every image that int64 and float64 hold exactly."""
+
 
 @dataclass(eq=False)
 class Boxes2D(Generic[ArrayT]):  # noqa: UP046
@@ -415,7 +418,16 @@ class Boxes2D(Generic[ArrayT]):  # noqa: UP046
         -------
         FloatArray
             Shape (N, M) - IoU in [0, 1] of every pair.
+
+        Raises
+        ------
+        ValueError
+            If either batch has more axes than (N, 4), such as boxes of several images.
         """
+        if self.value.ndim != 2 or other.value.ndim != 2:
+            raise ValueError(
+                f"iou requires boxes of shape (N, 4), but got {self.value.shape} and {other.value.shape}"
+            )
         return BboxCalculator.compute_iou(
             self.to_format(Box2DFormat.XYXY), other.to_format(Box2DFormat.XYXY)
         )
@@ -429,15 +441,26 @@ class Boxes2D(Generic[ArrayT]):  # noqa: UP046
         -------
         list[CropSlice]
             Length N; each element is (yslice, xslice) for NumPy
-            image[yslice, xslice] indexing.
+            image[yslice, xslice] indexing. An infinite right or bottom edge
+            reaches to the end of the image.
 
         Raises
         ------
         ValueError
-            If any rounded edge of any box is negative, since NumPy would
-            interpret it as an index counted from the end of the image.
+            If any edge is NaN, or if any rounded edge of any box is negative,
+            since NumPy would interpret it as an index counted from the end of
+            the image.
         """
-        rounded_edges = np.round(self.to_format(Box2DFormat.XYXY)).astype(np.int64)
+        edges = self.to_format(Box2DFormat.XYXY)
+        nan_rows = np.flatnonzero(np.any(np.isnan(edges), axis=1))
+        if nan_rows.size > 0:
+            raise ValueError(
+                f"crop_slice requires edges that are numbers, but rows {nan_rows.tolist()} have NaN edges"
+            )
+        # Edges beyond every index, such as infinity, mean the end of the image.
+        rounded_edges = np.clip(
+            np.round(edges).astype(np.float64), -_FARTHEST_EDGE, _FARTHEST_EDGE
+        ).astype(np.int64)
         negative_rows = np.flatnonzero(np.any(rounded_edges < 0, axis=1))
         if negative_rows.size > 0:
             raise ValueError(

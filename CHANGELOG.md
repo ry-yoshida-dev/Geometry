@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-30
+
+### Fixed
+
+- Integer coordinates no longer wrap around: edges and areas of `Boxes2D`, `BboxCalculator.get_box_centers`, sums, differences and lengths of points and lines, dot and cross products of vectors, and `PolarCoordinate.from_uv` gave wrong numbers when a result did not fit the dtype. Such results now have a wider dtype.
+- `Vector2DPair.angle` and `Vectors3D.to_azimuthal_angles` keep small angles, which were rounded to 0 or off by up to 0.02 degrees in float32.
+- `BboxCalculator.compute_giou` of boxes with areas below 1e-7, such as small boxes in normalized coordinates.
+- `BboxCalculator.compute_ciou` and `compute_soft_biou` give 0 instead of NaN for two boxes of zero size at the same place.
+- `Points2D.center` of many float32 points, which was off by 40 pixels for a million points near 4000.
+- `Vectors3D.to_polar_angles` gave 0 or NaN for vectors whose squared length overflows and for infinite components.
+- `Points2D.append` truncated fractional coordinates when the points were integers.
+- `Boxes2D.crop_slice` raises `ValueError` for NaN edges instead of cropping another region, and takes an infinite right or bottom edge as the end of the image on every processor. `Boxes2D.iou` raises `ValueError` for batches with more axes than (N, 4), whose result was meaningless.
+
 ## [0.5.0] - 2026-12-28
 
 ### Added

@@ -13,6 +13,7 @@ import numpy as np
 from array_type import NumericArray
 from shapely.geometry import LineString
 
+from ...utils.integer_widener import IntegerWidener
 from ..point import Points2D
 from .base import Line2DBase
 from .line import Line2D
@@ -79,8 +80,7 @@ class Lines2D(Line2DBase[NumericArray, list[LineString]]):
         NumericArray
             Shape (N,): one length per segment.
         """
-        d = self.value[:, 1, :] - self.value[:, 0, :]
-        return cast(NumericArray, np.linalg.norm(d, axis=1))
+        return cast(NumericArray, np.linalg.norm(self.vectors, axis=1))
 
     @property
     def center(self) -> Points2D:
@@ -104,7 +104,7 @@ class Lines2D(Line2DBase[NumericArray, list[LineString]]):
         NumericArray
             Shape (N, 2): end minus start per row.
         """
-        return self.value[:, 1, :] - self.value[:, 0, :]
+        return IntegerWidener.for_sum(self.value[:, 1, :]) - self.value[:, 0, :]
 
     @property
     def shapely(self) -> list[LineString]:

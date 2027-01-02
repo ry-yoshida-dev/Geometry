@@ -7,6 +7,7 @@ from typing import cast, overload
 from array_type import NumericArray
 from scipy.spatial.distance import cdist
 
+from ...utils.integer_widener import IntegerWidener
 from .base import Point3DBase
 from .point import Point3D
 
@@ -87,7 +88,7 @@ class Points3D(Point3DBase[NumericArray]):
         -------
         Points3D: The scaled points.
         """
-        return Points3D(value=self.value * scale)
+        return Points3D(value=IntegerWidener.for_sum(self.value, scale) * scale)
 
     def __add__(self, other: Points3D) -> Points3D:
         """
@@ -98,7 +99,9 @@ class Points3D(Point3DBase[NumericArray]):
         other: Points3D
             The other points.
         """
-        return Points3D(value=self.value + other.value)
+        return Points3D(
+            value=IntegerWidener.for_sum(self.value, other.value) + other.value
+        )
 
     def __sub__(self, other: Points3D) -> Points3D:
         """
@@ -109,7 +112,9 @@ class Points3D(Point3DBase[NumericArray]):
         other: Points3D
             The other points.
         """
-        return Points3D(value=self.value - other.value)
+        return Points3D(
+            value=IntegerWidener.for_sum(self.value, other.value) - other.value
+        )
 
     def __mul__(self, other: float) -> Points3D:
         """
@@ -124,7 +129,7 @@ class Points3D(Point3DBase[NumericArray]):
         -------
         Points3D: The multiplied points.
         """
-        return Points3D(value=self.value * other)
+        return self.scale(other)
 
     def __truediv__(self, other: float) -> Points3D:
         """
